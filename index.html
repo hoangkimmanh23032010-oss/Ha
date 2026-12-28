@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tài Xỉu Hoàng Gia - Metallic Gold Edition</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            overflow-x: hidden;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at 50% 30%, #2b1a0c 0%, #140b05 58%, #060301 100%);
+            color: #fff8e7;
+            min-height: 100vh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-casino { font-family: 'Cinzel', serif; }
+
+        /* Khung bàn chơi Nâu Đồng - Vàng Kim */
+        .taixiu-board {
+            background: linear-gradient(155deg, #f5d896 0%, #c69148 18%, #8b5b22 45%, #dcb166 78%, #6b4114 100%);
+            border: 2.5px solid #ffe9ad;
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.9),
+                0 0 28px rgba(217, 174, 100, 0.28),
+                inset 0 2px 5px rgba(255, 250, 220, 0.8),
+                inset 0 -5px 14px rgba(45, 25, 5, 0.82);
+            border-radius: 24px;
+        }
+        @media (min-width: 640px) {
+            .taixiu-board { border-width: 3px; border-radius: 34px; }
+        }
+        .board-inner {
+            background: linear-gradient(180deg, rgba(64, 38, 13, 0.72) 0%, rgba(25, 13, 4, 0.92) 100%);
+            border: 1.5px solid rgba(255, 226, 150, 0.45);
+            box-shadow: inset 0 6px 20px rgba(0, 0, 0, 0.75);
+            border-radius: 18px;
+        }
+        @media (min-width: 640px) {
+            .board-inner { border-width: 2px; border-radius: 26px; }
+        }
+
+        /* Chữ vàng kim */
+        .gold-text {
+            background: linear-gradient(180deg, #fffbe0 0%, #f7d06b 45%, #b87c1e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.85));
+        }
+
+        /* Bố cục 3 cột ngang CỐ ĐỊNH trên MỌI màn hình */
+        .board-grid-3 {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            align-items: center;
+            gap: 6px;
+        }
+        @media (min-width: 480px) {
+            .board-grid-3 { gap: 10px; }
+        }
+        @media (min-width: 640px) {
+            .board-grid-3 { gap: 16px; }
+        }
+
+        /* Nút tròn trên viền */
+        .bronze-icon-btn {
+            background: radial-gradient(circle at 35% 30%, #523113 0%, #221205 70%, #0d0602 100%);
+            border: 1.5px solid #f0c975;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.7), inset 0 1px 3px rgba(255, 232, 168, 0.35);
+            color: #fce2a2;
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .bronze-icon-btn:hover { filter: brightness(1.18); }
+        .bronze-icon-btn:active { transform: scale(0.92); }
+        .bronze-icon-btn.active {
+            border-color: #fde047;
+            box-shadow: 0 0 12px rgba(253, 224, 71, 0.8), inset 0 0 6px rgba(253, 224, 71, 0.35);
+        }
+
+        /* Ô cửa TÀI / XỈU */
+        .side-card {
+            background: linear-gradient(180deg, #dbb372 0%, #a87336 52%, #7d4e1f 100%);
+            border: 2px solid #ffe4a3;
+            box-shadow: inset 0 3px 10px rgba(255, 245, 200, 0.45), inset 0 -4px 10px rgba(40, 20, 4, 0.72), 0 6px 14px rgba(0, 0, 0, 0.55);
+            transition: filter 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+        }
+        .side-card:hover { filter: brightness(1.06); }
+        .side-card:active { transform: scale(0.97); }
+        .side-card.win-highlight {
+            border-color: #fef08a !important;
+            box-shadow: 0 0 28px rgba(254, 240, 138, 0.95), inset 0 0 22px rgba(254, 240, 138, 0.65) !important;
+            animation: pulseWin 0.75s infinite alternate;
+        }
+        @keyframes pulseWin {
+            from { filter: brightness(1); transform: scale(1); }
+            to { filter: brightness(1.24); transform: scale(1.02); }
+        }
+
+        /* Thanh đỏ đô tổng tiền cược mọi người */
+        .burgundy-pill {
+            background: linear-gradient(180deg, #75101e 0%, #480610 55%, #2b0308 100%);
+            border: 1.5px solid rgba(255, 214, 128, 0.65);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.78), 0 2px 5px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Nút ĐẶT CƯỢC dưới mỗi cửa */
+        .bet-action-btn {
+            background: linear-gradient(180deg, #523312 0%, #241406 55%, #120903 100%);
+            border: 1.5px solid #f0c975;
+            color: #fde68a;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.7), inset 0 1px 3px rgba(255, 232, 168, 0.35);
+            transition: all 0.15s ease;
+        }
+        .bet-action-btn:hover:not(:disabled) {
+            background: linear-gradient(180deg, #754b1c 0%, #36200b 100%);
+            border-color: #fde047;
+            color: #fffbe0;
+        }
+        .bet-action-btn:active:not(:disabled) { transform: scale(0.95); }
+        .bet-action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Vòng tròn giữa: Đĩa & Bát úp kiêm đồng hồ 60s */
+        .center-arena {
+            position: relative;
+            width: clamp(106px, 28vw, 186px);
+            height: clamp(106px, 28vw, 186px);
+            margin: 0 auto;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #ffffff 0%, #e5e7eb 58%, #9ca3af 100%);
+            border: 3.5px solid #f2ca74;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.85), 0 0 0 2.5px #3c2208, inset 0 4px 12px rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+        }
+
+        .bowl {
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #3d240d 0%, #1d0e04 62%, #090401 100%);
+            border: 3.5px solid #f4cf7a;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.9), inset 0 6px 14px rgba(255, 224, 150, 0.16), inset 0 -8px 18px rgba(0, 0, 0, 0.85);
+            z-index: 30;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: grab;
+            touch-action: none;
+            opacity: 1;
+            will-change: transform;
+            transform: translate3d(0, 0, 0);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .bowl.dragging {
+            cursor: grabbing;
+            transition: none !important;
+            opacity: 1 !important;
+        }
+        .bowl.opened {
+            display: none !important;
+            pointer-events: none;
+        }
+
+        @keyframes shakePlate {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            15% { transform: translate(-8px, -6px) rotate(-5deg); }
+            30% { transform: translate(9px, 5px) rotate(5deg); }
+            45% { transform: translate(-8px, 7px) rotate(-4deg); }
+            60% { transform: translate(8px, -7px) rotate(4deg); }
+            75% { transform: translate(-5px, 3px) rotate(-2deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        .shaking { animation: shakePlate 0.18s infinite linear; }
+
+        /* Xúc xắc SVG trong đĩa (kích thước vừa mắt) */
+        .dice, .dice-cube {
+            width: clamp(36px, 8.5vw, 56px);
+            height: clamp(36px, 8.5vw, 56px);
+            background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
+            border-radius: 22%;
+            border: 1.5px solid rgba(148, 163, 184, 0.55);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.95), inset 0 -3px 5px rgba(0, 0, 0, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            position: absolute;
+        }
+        .dice svg, .dice-cube svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
+        }
+        .dice-pip-red {
+            fill: #dc2626;
+            stroke: #7f1d1d;
+            stroke-width: 1.8;
+            filter: drop-shadow(0 1.5px 1.5px rgba(127, 29, 29, 0.35));
+        }
+        .dice-pip-dark {
+            fill: #0f172a;
+            stroke: #020617;
+            stroke-width: 1.4;
+            filter: drop-shadow(0 1.5px 1.5px rgba(15, 23, 42, 0.32));
+        }
+        #dice-1 { top: 8%; left: 50%; transform: translateX(-50%) rotate(-10deg); }
+        #dice-2 { bottom: 10%; left: 9%; transform: rotate(15deg); }
+        #dice-3 { bottom: 11%; right: 9%; transform: rotate(-12deg); }
+
+        /* Chip đặt cược */
+        .chip-btn {
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+            border: 1.5px dashed rgba(255, 255, 255, 0.72);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55), inset 0 1px 3px rgba(255, 255, 255, 0.3);
+        }
+        .chip-btn:active { transform: scale(0.92); }
+
+        /* Thanh cầu tròn Đen (Tài) / Trắng (Xỉu) */
+        .bead-bar {
+            background: linear-gradient(180deg, #1a0f05 0%, #0c0602 100%);
+            border: 1.5px solid rgba(240, 201, 117, 0.55);
+            box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.85);
+        }
+        .bead-tai {
+            background: radial-gradient(circle at 35% 30%, #4b5563 0%, #111827 65%, #000000 100%);
+            border: 1.5px solid #9ca3af;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        .bead-xiu {
+            background: radial-gradient(circle at 35% 30%, #ffffff 0%, #e5e7eb 60%, #9ca3af 100%);
+            border: 1.5px solid #ffffff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Modal Soi Cầu tông tím than - nâu đồng */
+        .soicau-modal-box {
+            background: linear-gradient(155deg, #2d1b3d 0%, #1b1026 42%, #24160e 100%);
+            border: 2.5px solid #e7c272;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.92), inset 0 1px 12px rgba(255, 224, 150, 0.25);
+            border-radius: 22px;
+        }
+        .dice-toggle-pill {
+            transition: all 0.2s ease;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+        }
+        .dice-toggle-pill.inactive {
+            opacity: 0.38;
+            filter: grayscale(0.75);
+        }
+
+        /* Viền sáng khi đang mở bảng nhập cược */
+        .bet-panel-active-tai {
+            border-color: #fde047 !important;
+            box-shadow: 0 0 20px rgba(253, 224, 71, 0.28);
+        }
+        .bet-panel-active-xiu {
+            border-color: #f8fafc !important;
+            box-shadow: 0 0 20px rgba(248, 250, 252, 0.26);
+        }
+
+        /* Thanh cuộn đẹp */
+        .custom-scroll::-webkit-scrollbar { height: 4px; width: 4px; }
+        .custom-scroll::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.3); border-radius: 10px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(240, 201, 117, 0.55); border-radius: 10px; }
+
+        /* Toast nổi ở sát mép trên */
+        @keyframes floatUp {
+            0% { opacity: 0; transform: translate(-50%, 10px) scale(0.92); }
+            15% { opacity: 1; transform: translate(-50%, 0) scale(1.02); }
+            85% { opacity: 1; transform: translate(-50%, -4px) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -14px) scale(0.95); }
+        }
+        .toast-anim { animation: floatUp 2.6s forwards ease-out; }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-1.5 sm:p-4">
+
+    <!-- Thông báo nổi ở sát mép trên để không che 3 viên xí ngầu -->
+    <div id="toast-container" class="pointer-events-none fixed top-2 sm:top-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-xs text-center"></div>
+
+    <!-- KHUNG BÀN CHƠI CHÍNH -->
+    <main class="w-full max-w-[740px] taixiu-board p-1.5 sm:p-2.5 relative">
+        <div class="board-inner p-2 sm:p-3 flex flex-col gap-1.5 sm:gap-2.5">
+
+            <!-- 1. HEADER -->
+            <header class="flex items-center justify-between gap-1.5 pb-0.5">
+                <!-- Trái: Logo TÀI XỈU + Mã phiên -->
+                <div class="flex flex-col items-start justify-center min-w-0">
+                    <h1 class="font-casino text-sm sm:text-2xl font-black gold-text tracking-wider leading-none whitespace-nowrap">TÀI XỈU</h1>
+                    <div class="text-[9px] sm:text-xs font-extrabold text-amber-200/90 mt-0.5 tabular-nums">#<span id="session-id-display">4252979</span></div>
+                </div>
+
+                <!-- Phải: Tên tài khoản / Đăng nhập + Số dư xu + Menu cho bé -->
+                <div class="flex items-center gap-1 sm:gap-1.5">
+                    <button id="user-badge" onclick="handleUserBadgeClick()" title="Tài khoản"
+                        class="flex items-center gap-1 bg-black/75 border border-amber-400/60 rounded-full px-2 sm:px-2.5 py-1 shadow-inner cursor-pointer hover:border-yellow-300 transition">
+                        <i class="fa-solid fa-user text-amber-300 text-[9px] sm:text-xs"></i>
+                        <span id="username-display" class="text-[9px] sm:text-xs font-extrabold text-amber-100 max-w-[68px] sm:max-w-[95px] truncate">Đăng nhập</span>
+                    </button>
+                    <div class="flex items-center gap-1 bg-black/75 border border-amber-400/60 rounded-full px-2 sm:px-3 py-1 shadow-inner">
+                        <i class="fa-solid fa-coins text-yellow-400 text-[10px] sm:text-sm"></i>
+                        <span id="balance-display" class="text-[10px] sm:text-sm font-black text-yellow-300 tabular-nums">0</span>
+                    </div>
+                    <button onclick="openModal('kids-menu-modal')" title="Mở Menu cho bé"
+                        class="bronze-icon-btn px-2 sm:px-3 h-7 sm:h-9 rounded-full flex items-center gap-1 text-[10px] sm:text-xs font-black text-yellow-200">
+                        <i class="fa-solid fa-bars"></i>
+                        <span class="hidden sm:inline">Menu</span>
+                    </button>
+                    <button onclick="openChatModal()" title="Chat toàn server"
+                        class="bronze-icon-btn relative w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[10px] sm:text-sm text-yellow-200">
+                        <i class="fa-solid fa-comments"></i>
+                    </button>
+                    <button id="header-admin-btn" onclick="openAdminTopupModal()" title="Admin Nạp Tiền"
+                        class="hidden bronze-icon-btn active w-7 h-7 sm:w-9 sm:h-9 rounded-full items-center justify-center text-[10px] sm:text-sm text-yellow-300">
+                        <i class="fa-solid fa-crown"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- 2. BÀN CHƠI 3 CỘT NGANG CỐ ĐỊNH TRÊN MỌI MÀN HÌNH -->
+            <section class="board-grid-3 py-1">
+
+                <!-- CỘT TRÁI: TÀI -->
+                <div class="flex flex-col items-center gap-1 sm:gap-2 w-full min-w-0">
+                    <!-- 1) Số người chơi ảo -->
+                    <div class="flex items-center gap-1 px-2 sm:px-3 py-0.5 rounded-full bg-black/60 border border-amber-400/45 text-[9px] sm:text-xs font-bold text-amber-100">
+                        <i class="fa-solid fa-users text-yellow-400 text-[9px] sm:text-[11px]"></i>
+                        <span id="players-tai" class="tabular-nums">377</span>
+                    </div>
+
+                    <!-- 2) Khung lớn TÀI -->
+                    <button id="bet-tai" onclick="openBetPanel('tai')" class="side-card w-full rounded-2xl sm:rounded-3xl py-2.5 sm:py-5 px-1 sm:px-3 flex flex-col items-center justify-center cursor-pointer">
+                        <span class="font-casino text-2xl sm:text-5xl font-black text-[#120b05] drop-shadow-[0_1px_1px_rgba(255,255,255,0.45)] tracking-wide leading-none">TÀI</span>
+                        <span class="text-[8px] sm:text-[11px] font-bold text-[#2f1a06] mt-0.5 whitespace-nowrap">11–18 • 1:1</span>
+                    </button>
+
+                    <!-- 3) Tổng tiền cược của mọi người -->
+                    <div class="burgundy-pill w-full rounded-full py-0.5 sm:py-1 px-1 sm:px-2 text-center overflow-hidden">
+                        <span id="pool-tai" class="text-[9px] sm:text-sm font-black text-amber-100 tracking-tight tabular-nums block truncate">101,244,000</span>
+                    </div>
+
+                    <!-- 4) Số tiền cược của mình -->
+                    <div class="w-full text-center py-0.5 px-1 rounded-full bg-black/45 border border-yellow-300/45 text-[9px] sm:text-xs font-extrabold text-yellow-300 tabular-nums truncate">
+                        Cược: <span id="amount-tai">0</span>
+                    </div>
+
+                    <!-- 5) Nút ĐẶT CƯỢC -->
+                    <button id="btn-bet-tai" onclick="openBetPanel('tai')" class="bet-action-btn w-full rounded-full py-1.5 sm:py-2 text-[9px] sm:text-xs font-black uppercase tracking-wider whitespace-nowrap">
+                        ĐẶT CƯỢC
+                    </button>
+                </div>
+
+                <!-- CỘT GIỮA: BÁT ÚP KIÊM ĐỒNG HỒ 60S -->
+                <div class="flex flex-col items-center justify-center gap-1 sm:gap-2">
+                    <div id="plate-wrapper" class="center-arena">
+                        <div class="dice" id="dice-1"></div>
+                        <div class="dice" id="dice-2"></div>
+                        <div class="dice" id="dice-3"></div>
+
+                        <div id="bowl" class="bowl">
+                            <span id="phase-label" class="text-[8px] sm:text-[10px] font-extrabold text-amber-300/90 uppercase tracking-wider leading-none mb-0.5">Đang cược</span>
+                            <div id="countdown-display" class="font-casino text-4xl sm:text-7xl font-black gold-text leading-none tabular-nums">60</div>
+                            <span id="bowl-hint" class="hidden sm:block text-[10px] font-semibold text-amber-200/80 mt-1 text-center px-3">Tự động lắc khi hết giờ</span>
+                        </div>
+                    </div>
+
+                    <div id="result-badge" class="min-h-[20px] sm:h-7 flex items-center justify-center text-center">
+                        <span class="px-2 sm:px-3.5 py-0.5 rounded-full bg-black/65 border border-amber-400/45 text-[9px] sm:text-[11px] font-bold text-amber-200 whitespace-nowrap">
+                            Tự động 60s
+                        </span>
+                    </div>
+                </div>
+
+                <!-- CỘT PHẢI: XỈU -->
+                <div class="flex flex-col items-center gap-1 sm:gap-2 w-full min-w-0">
+                    <!-- 1) Số người chơi ảo -->
+                    <div class="flex items-center gap-1 px-2 sm:px-3 py-0.5 rounded-full bg-black/60 border border-amber-400/45 text-[9px] sm:text-xs font-bold text-amber-100">
+                        <i class="fa-solid fa-users text-yellow-400 text-[9px] sm:text-[11px]"></i>
+                        <span id="players-xiu" class="tabular-nums">579</span>
+                    </div>
+
+                    <!-- 2) Khung lớn XỈU -->
+                    <button id="bet-xiu" onclick="openBetPanel('xiu')" class="side-card w-full rounded-2xl sm:rounded-3xl py-2.5 sm:py-5 px-1 sm:px-3 flex flex-col items-center justify-center cursor-pointer">
+                        <span class="font-casino text-2xl sm:text-5xl font-black gold-text tracking-wide leading-none">XỈU</span>
+                        <span class="text-[8px] sm:text-[11px] font-bold text-[#2f1a06] mt-0.5 whitespace-nowrap">3–10 • 1:1</span>
+                    </button>
+
+                    <!-- 3) Tổng tiền cược của mọi người -->
+                    <div class="burgundy-pill w-full rounded-full py-0.5 sm:py-1 px-1 sm:px-2 text-center overflow-hidden">
+                        <span id="pool-xiu" class="text-[9px] sm:text-sm font-black text-amber-100 tracking-tight tabular-nums block truncate">168,570,600</span>
+                    </div>
+
+                    <!-- 4) Số tiền cược của mình -->
+                    <div class="w-full text-center py-0.5 px-1 rounded-full bg-black/45 border border-yellow-300/45 text-[9px] sm:text-xs font-extrabold text-yellow-300 tabular-nums truncate">
+                        Cược: <span id="amount-xiu">0</span>
+                    </div>
+
+                    <!-- 5) Nút ĐẶT CƯỢC -->
+                    <button id="btn-bet-xiu" onclick="openBetPanel('xiu')" class="bet-action-btn w-full rounded-full py-1.5 sm:py-2 text-[9px] sm:text-xs font-black uppercase tracking-wider whitespace-nowrap">
+                        ĐẶT CƯỢC
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- 3. HƯỚNG DẪN NẶN BÁT (CHỈ HIỆN KHI HẾT 60S & BẬT NẶN BÁT) -->
+            <section id="squeeze-panel" class="hidden items-center justify-center bg-black/60 border-2 border-amber-400/70 rounded-xl px-3 py-2 text-center w-full">
+                <span class="text-[11px] sm:text-xs font-extrabold text-amber-200">
+                    👆 Kéo nắp bát ra ngoài theo mọi hướng để mở
+                </span>
+            </section>
+
+            <!-- 4. MENU NHẬP CƯỢC NHỎ GỌN (CHỈ HIỆN KHI BẤM VÀO TÀI HOẶC XỈU) -->
+            <section id="bet-control-panel" class="hidden w-full max-w-[310px] mx-auto bg-black/85 border-2 border-amber-400/60 rounded-xl p-2.5 flex-col gap-1.5 transition-all shadow-xl">
+                <div class="flex items-center justify-between gap-1.5">
+                    <span id="bet-target-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-yellow-400 text-[#1d0e04] shadow whitespace-nowrap">ĐẶT CƯỢC TÀI</span>
+                    <span class="text-[10px] font-semibold text-amber-200/85 truncate">Dư: <b id="panel-balance" class="text-yellow-300">0</b></span>
+                </div>
+
+                <div class="flex items-center gap-1">
+                    <input id="bet-amount-input" type="text" inputmode="numeric" placeholder="0"
+                        class="flex-1 min-w-0 bg-[#140b04] border border-amber-400/70 focus:border-yellow-300 outline-none rounded-lg px-2.5 py-1 text-right text-sm font-black text-yellow-300 tabular-nums shadow-inner">
+                    <button onclick="resetPendingBet()" title="Xóa về 0"
+                        class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-500 text-white font-black text-[11px] active:scale-95">
+                        C
+                    </button>
+                </div>
+
+                <!-- Lưới 3x3 đúng 9 mức cược: 100, 200, 500, 1K, 2K, 5K, 10K, 20K, 50K -->
+                <div class="grid grid-cols-3 gap-1">
+                    <button onclick="addPendingChip(100)" class="chip-btn py-1 rounded-lg bg-gradient-to-b from-slate-500 to-slate-800 text-white font-black text-[10px]">100</button>
+                    <button onclick="addPendingChip(200)" class="chip-btn py-1 rounded-lg bg-gradient-to-b from-slate-500 to-slate-800 text-white font-black text-[10px]">200</button>
+                    <button onclick="addPendingChip(500)" class="chip-btn py-1 rounded-lg bg-gradient-to-b from-cyan-500 to-cyan-900 text-white font-black text-[10px]">500</button>
+                    <button onclick="addPendingChip(1000)" class="chip-btn py-1 rounded-lg bg-gradient-to-b from-blue-500 to-blue-900 text-white font-black text-[10px]">1K</button>
+                    <button onclick="addPendingChip(2000)" class="chip-btn py-1 rounded-lg bg-gradient-to-b from-indigo-500 to-indigo-900 text-white font-black text-[10px]">2K</button>
+                    <button onclick="addPendingChip(5000)" class="chip-btn py-1 rounded-lg bg-gradient-to-b from-emerald-500 to-emerald-900 text-white font-black text-[10px]">5K</button>
+                    <button onclick="addPendingChip(10000)" class="chip-btn py-1 rounded-lg bg-gradient-to-b from-purple-500 to-purple-900 text-white font-black text-[10px]">10K</button>
+                    <button onclick="addPendingChip(20000)" class="chip-btn py-1 rounded-lg bg-gradient-to-b from-red-500 to-red-900 text-white font-black text-[10px]">20K</button>
+                    <button onclick="addPendingChip(50000)" class="chip-btn py-1 rounded-lg bg-gradient-to-b from-orange-500 to-amber-900 text-white font-black text-[10px]">50K</button>
+                </div>
+
+                <div class="flex items-center justify-end gap-1.5 pt-0.5">
+                    <button onclick="cancelBetPanel()"
+                        class="flex-1 py-1.5 rounded-lg bg-gradient-to-b from-red-700 to-red-950 hover:from-red-600 hover:to-red-900 border border-red-300/70 text-white font-black text-[11px] uppercase tracking-wider shadow active:scale-95">
+                        <i class="fa-solid fa-xmark mr-1"></i> HUỶ
+                    </button>
+                    <button onclick="confirmBet()"
+                        class="flex-[1.4] py-1.5 rounded-lg bg-gradient-to-b from-yellow-300 via-amber-500 to-yellow-700 hover:brightness-110 border border-yellow-100 text-[#1d0e04] font-black text-[11px] uppercase tracking-wider shadow-lg active:scale-95">
+                        <i class="fa-solid fa-check mr-1"></i> ĐẶT CƯỢC
+                    </button>
+                </div>
+            </section>
+
+            <!-- 5. THANH CẦU TRÒN ĐEN (TÀI) / TRẮNG (XỈU) — HÀNG RIÊNG BIỆT, KHÔNG ĐÈ NÚT -->
+            <footer class="w-full box-border overflow-hidden flex items-center gap-2 pt-0.5">
+                <button onclick="openModal('history-modal')" title="Bấm để xem Soi cầu biểu đồ"
+                    class="bead-bar flex-1 w-full box-border overflow-hidden rounded-full px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center cursor-pointer hover:border-yellow-300/80 transition min-w-0">
+                    <div id="bead-road" class="w-full flex items-center justify-end gap-1.5 overflow-x-auto custom-scroll min-h-[18px]"></div>
+                </button>
+                <button id="btn-squeeze-toggle" onclick="toggleSqueezeMode()" title="Bật/Tắt chế độ Nặn bát"
+                    class="bronze-icon-btn active w-9 h-9 sm:w-10 sm:h-10 rounded-full flex-shrink-0 flex items-center justify-center text-sm sm:text-base">
+                    <i class="fa-solid fa-hand"></i>
+                </button>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- MODAL MENU CHO BÉ -->
+    <div id="kids-menu-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-3">
+        <div class="w-full max-w-sm taixiu-board p-1.5">
+            <div class="board-inner p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between border-b border-amber-400/35 pb-2.5">
+                    <h2 class="font-casino text-xl font-black gold-text"><i class="fa-solid fa-gamepad mr-2 text-yellow-300"></i>MENU CHO BÉ</h2>
+                    <button onclick="closeModal('kids-menu-modal')" class="bronze-icon-btn w-9 h-9 rounded-full flex items-center justify-center text-base">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="flex flex-col gap-2.5">
+                    <button onclick="toggleSound()"
+                        class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#3c240e] to-[#211205] border-2 border-amber-400/70 hover:border-yellow-300 text-amber-100 font-extrabold text-sm flex items-center justify-between active:scale-95 transition">
+                        <span><i class="fa-solid fa-volume-high text-yellow-400 w-6"></i> Âm thanh</span>
+                        <span id="menu-sound-status" class="px-3 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-black">ĐANG BẬT</span>
+                    </button>
+
+                    <button onclick="toggleSqueezeMode()"
+                        class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#3c240e] to-[#211205] border-2 border-amber-400/70 hover:border-yellow-300 text-amber-100 font-extrabold text-sm flex items-center justify-between active:scale-95 transition">
+                        <span><i class="fa-solid fa-hand text-yellow-400 w-6"></i> Chế độ Nặn bát</span>
+                        <span id="menu-squeeze-status" class="px-3 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-black">ĐANG BẬT</span>
+                    </button>
+
+                    <button onclick="closeModal('kids-menu-modal'); openModal('history-modal'); switchHistoryTab('chart');"
+                        class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-purple-900 to-indigo-950 border-2 border-purple-300/70 text-white font-extrabold text-sm flex items-center justify-center gap-2 active:scale-95 transition">
+                        <i class="fa-solid fa-chart-line text-yellow-300"></i> Soi cầu
+                    </button>
+
+                    <button onclick="closeModal('kids-menu-modal'); openBetHistoryModal();"
+                        class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-900 to-teal-950 border-2 border-emerald-300/70 text-white font-extrabold text-sm flex items-center justify-center gap-2 active:scale-95 transition">
+                        <i class="fa-solid fa-receipt text-yellow-300"></i> Lịch sử cược
+                    </button>
+
+                    <button onclick="closeModal('kids-menu-modal'); openChatModal();"
+                        class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-800 to-yellow-950 border-2 border-yellow-300/70 text-white font-extrabold text-sm flex items-center justify-center gap-2 active:scale-95 transition">
+                        <i class="fa-solid fa-comments text-yellow-300"></i> Chat SV
+                    </button>
+
+                    <button id="menu-admin-topup-btn" onclick="closeModal('kids-menu-modal'); openAdminTopupModal();"
+                        class="hidden w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-700 border-2 border-yellow-100 text-[#1d0e04] font-black text-sm items-center justify-center gap-2 active:scale-95 transition">
+                        <i class="fa-solid fa-crown"></i> Admin Nạp Tiền
+                    </button>
+
+                    <button onclick="closeModal('kids-menu-modal'); openModal('rules-modal');"
+                        class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-slate-800 to-slate-900 border-2 border-amber-300/60 text-amber-100 font-extrabold text-sm flex items-center justify-center gap-2 active:scale-95 transition">
+                        <i class="fa-solid fa-book-open text-yellow-400"></i> Luật chơi
+                    </button>
+
+                    <button id="menu-auth-btn" onclick="handleMenuAuthAction()"
+                        class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-red-800 to-red-950 border-2 border-red-400/70 text-white font-extrabold text-sm flex items-center justify-center gap-2 active:scale-95 transition">
+                        <i class="fa-solid fa-right-from-bracket text-amber-200"></i> Đăng xuất
+                    </button>
+
+                    <button onclick="closeModal('kids-menu-modal')"
+                        class="w-full py-2.5 rounded-2xl bg-black/60 border border-amber-400/40 text-amber-200 font-bold text-sm active:scale-95 transition">
+                        Đóng Menu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL LUẬT CHƠI -->
+    <div id="rules-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-3">
+        <div class="w-full max-w-sm taixiu-board p-1.5">
+            <div class="board-inner p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between border-b border-amber-400/35 pb-2">
+                    <h2 class="font-casino text-xl font-black gold-text"><i class="fa-solid fa-book-open mr-2 text-yellow-300"></i>LUẬT CHƠI</h2>
+                    <button onclick="closeModal('rules-modal')" class="bronze-icon-btn w-8 h-8 rounded-full flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="text-xs sm:text-sm text-amber-100 space-y-2 leading-relaxed">
+                    <p>• Mỗi phiên kéo dài <b class="text-yellow-300">60 giây</b>, tự động lắc 3 viên xí ngầu khi hết giờ.</p>
+                    <p>• <b class="text-yellow-300">TÀI:</b> Tổng điểm từ <b>11 – 18</b> (trả thưởng <b>1:1</b>).</p>
+                    <p>• <b class="text-white">XỈU:</b> Tổng điểm từ <b>3 – 10</b> (trả thưởng <b>1:1</b>).</p>
+                    <p>• Mỗi phiên bạn chỉ được đặt cược vào <b class="text-yellow-300">1 cửa duy nhất</b> (TÀI hoặc XỈU), có thể cược cộng thêm vào đúng cửa đã chọn.</p>
+                    <p>• Khi bật <b>Nặn bát</b>, hãy kéo nắp bát ra ngoài đĩa theo mọi hướng để mở kết quả.</p>
+                </div>
+                <button onclick="closeModal('rules-modal')"
+                    class="w-full py-2.5 rounded-xl bg-gradient-to-b from-yellow-300 via-amber-500 to-yellow-700 border border-yellow-100 text-[#1d0e04] font-black text-xs uppercase tracking-wider active:scale-95 transition">
+                    Đã hiểu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ĐĂNG NHẬP / ĐĂNG KÝ TÀI KHOẢN -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm items-center justify-center p-3">
+        <div class="w-full max-w-xs sm:max-w-sm taixiu-board p-1.5">
+            <div class="board-inner p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between border-b border-amber-400/35 pb-2">
+                    <h2 class="font-casino text-lg sm:text-xl font-black gold-text">
+                        <i class="fa-solid fa-shield-halved mr-1.5 text-yellow-300"></i>TÀI KHOẢN
+                    </h2>
+                    <button onclick="closeModal('auth-modal')" class="bronze-icon-btn w-8 h-8 rounded-full flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Chuyển đổi tab Đăng nhập / Đăng ký -->
+                <div class="grid grid-cols-2 gap-1 bg-black/60 border border-amber-400/40 rounded-full p-1 text-xs font-black">
+                    <button id="auth-tab-login" onclick="switchAuthTab('login')"
+                        class="py-1.5 rounded-full bg-gradient-to-b from-yellow-300 to-amber-600 text-[#1d0e04] transition">
+                        Đăng nhập
+                    </button>
+                    <button id="auth-tab-register" onclick="switchAuthTab('register')"
+                        class="py-1.5 rounded-full text-amber-200 hover:text-white transition">
+                        Đăng ký (+2K)
+                    </button>
+                </div>
+
+                <!-- Form Đăng nhập -->
+                <form id="login-form" onsubmit="handleLogin(event)" class="flex flex-col gap-2.5">
+                    <div class="flex flex-col gap-1">
+                        <label class="text-[11px] font-bold text-amber-200">Tên đăng nhập</label>
+                        <input id="login-username" type="text" autocomplete="username" placeholder="Nhập tên đăng nhập"
+                            class="w-full bg-[#140b04] border border-amber-400/60 focus:border-yellow-300 outline-none rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-amber-50">
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label class="text-[11px] font-bold text-amber-200">Mật khẩu</label>
+                        <input id="login-password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu"
+                            class="w-full bg-[#140b04] border border-amber-400/60 focus:border-yellow-300 outline-none rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-amber-50">
+                    </div>
+                    <button type="submit"
+                        class="mt-1 w-full py-2.5 rounded-xl bg-gradient-to-b from-yellow-300 via-amber-500 to-yellow-700 border border-yellow-100 text-[#1d0e04] font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg active:scale-95 transition">
+                        Đăng nhập ngay
+                    </button>
+                </form>
+
+                <!-- Form Đăng ký -->
+                <form id="register-form" onsubmit="handleRegister(event)" class="hidden flex-col gap-2.5">
+                    <div class="px-2.5 py-1.5 rounded-xl bg-emerald-950/70 border border-emerald-400/50 text-[11px] font-bold text-emerald-200 text-center">
+                        🎁 Tặng ngay <b class="text-yellow-300">2,000 xu (2K)</b> khi tạo tài khoản mới!
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label class="text-[11px] font-bold text-amber-200">Tên đăng nhập (3–16 ký tự)</label>
+                        <input id="register-username" type="text" autocomplete="username" placeholder="VD: player01"
+                            class="w-full bg-[#140b04] border border-amber-400/60 focus:border-yellow-300 outline-none rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-amber-50">
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label class="text-[11px] font-bold text-amber-200">Mật khẩu (tối thiểu 4 ký tự)</label>
+                        <input id="register-password" type="password" autocomplete="new-password" placeholder="Nhập mật khẩu"
+                            class="w-full bg-[#140b04] border border-amber-400/60 focus:border-yellow-300 outline-none rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-amber-50">
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label class="text-[11px] font-bold text-amber-200">Nhập lại mật khẩu</label>
+                        <input id="register-confirm" type="password" autocomplete="new-password" placeholder="Xác nhận mật khẩu"
+                            class="w-full bg-[#140b04] border border-amber-400/60 focus:border-yellow-300 outline-none rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-amber-50">
+                    </div>
+                    <button type="submit"
+                        class="mt-1 w-full py-2.5 rounded-xl bg-gradient-to-b from-yellow-300 via-amber-500 to-yellow-700 border border-yellow-100 text-[#1d0e04] font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg active:scale-95 transition">
+                        Đăng ký &amp; Nhận 2K
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL SOI CẦU & LỊCH SỬ PHIÊN (TÍM THAN - NÂU ĐỒNG) -->
+    <div id="history-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-2 sm:p-4">
+        <div class="w-full max-w-2xl soicau-modal-box p-3 sm:p-4 flex flex-col gap-3 max-h-[90vh]">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-400/35 pb-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <h2 class="font-casino text-base sm:text-xl font-black gold-text tracking-wide">Lịch Sử Phiên</h2>
+                    <div class="flex items-center bg-black/50 border border-amber-400/35 rounded-full p-0.5 text-[10px] sm:text-xs font-bold">
+                        <button id="tab-btn-chart" onclick="switchHistoryTab('chart')" class="px-2.5 py-1 rounded-full bg-amber-500 text-[#1d0e04] transition">Soi cầu</button>
+                        <button id="tab-btn-list" onclick="switchHistoryTab('list')" class="px-2.5 py-1 rounded-full text-amber-200 hover:text-white transition">Danh sách phiên</button>
+                        <button id="tab-btn-bets" onclick="switchHistoryTab('bets')" class="px-2.5 py-1 rounded-full text-amber-200 hover:text-white transition">Lịch sử cược</button>
+                    </div>
+                </div>
+                <button onclick="closeModal('history-modal')" class="bronze-icon-btn w-8 h-8 rounded-full flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-black/45 border border-amber-400/25 text-xs font-bold">
+                <div id="latest-session-info" class="text-amber-100">Phiên gần nhất: <span class="text-yellow-300">-</span></div>
+                <div class="flex items-center gap-3 text-[11px] font-extrabold">
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bead-tai inline-block"></span> TÀI: <b id="stat-tai" class="text-yellow-300">0</b></span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bead-xiu inline-block"></span> XỈU: <b id="stat-xiu" class="text-white">0</b></span>
+                </div>
+            </div>
+
+            <!-- Tab 1: Soi cầu biểu đồ đường SVG -->
+            <div id="history-view-chart" class="flex flex-col gap-3 overflow-y-auto custom-scroll pr-1">
+                <div class="rounded-xl bg-[#12091a]/85 border border-amber-400/30 p-2.5">
+                    <div class="flex items-center justify-between text-[11px] font-bold text-amber-200/90 mb-1.5 px-1">
+                        <span>Biểu đồ Tổng điểm (3 – 18)</span>
+                        <span class="text-[10px] text-amber-200/65">● Đen: Tài &nbsp;|&nbsp; ○ Trắng: Xỉu</span>
+                    </div>
+                    <div class="overflow-x-auto custom-scroll">
+                        <svg id="sum-line-chart" viewBox="0 0 600 185" class="w-full min-w-[420px] h-auto block"></svg>
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-[#12091a]/85 border border-amber-400/30 p-2.5">
+                    <div class="flex items-center justify-between text-[11px] font-bold text-amber-200/90 mb-1.5 px-1">
+                        <span>Biểu đồ 3 Xí Ngầu (1 – 6)</span>
+                        <span class="text-[10px] text-amber-200/65">Bấm nút để bật/tắt</span>
+                    </div>
+                    <div class="overflow-x-auto custom-scroll">
+                        <svg id="dice-line-chart" viewBox="0 0 600 165" class="w-full min-w-[420px] h-auto block"></svg>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-2 mt-2.5">
+                        <button id="toggle-dice-0" onclick="toggleDiceLine(0)"
+                            class="dice-toggle-pill px-3.5 py-1 rounded-full bg-gradient-to-b from-purple-500 to-purple-900 text-white text-[10px] sm:text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-check"></i> XÍ NGẦU 1 (Tím)
+                        </button>
+                        <button id="toggle-dice-1" onclick="toggleDiceLine(1)"
+                            class="dice-toggle-pill px-3.5 py-1 rounded-full bg-gradient-to-b from-yellow-400 to-amber-700 text-[#1d0e04] text-[10px] sm:text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-check"></i> XÍ NGẦU 2 (Vàng)
+                        </button>
+                        <button id="toggle-dice-2" onclick="toggleDiceLine(2)"
+                            class="dice-toggle-pill px-3.5 py-1 rounded-full bg-gradient-to-b from-red-500 to-red-900 text-white text-[10px] sm:text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-check"></i> XÍ NGẦU 3 (Đỏ)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Danh sách phiên -->
+            <div id="history-view-list" class="hidden overflow-y-auto custom-scroll rounded-xl border border-amber-400/30 max-h-72">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead class="bg-black/80 text-amber-200 sticky top-0 uppercase text-[10px]">
+                        <tr>
+                            <th class="px-3 py-2">Phiên</th>
+                            <th class="px-3 py-2 text-center">Xúc xắc</th>
+                            <th class="px-3 py-2 text-center">Tổng</th>
+                            <th class="px-3 py-2 text-right">Kết quả</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table-body" class="divide-y divide-amber-200/10 bg-black/35 text-amber-50"></tbody>
+                </table>
+            </div>
+
+            <!-- Tab 3: Lịch sử cược Thắng / Thua -->
+            <div id="history-view-bets" class="hidden flex-col gap-2">
+                <div class="grid grid-cols-3 gap-1.5 text-center text-[10px] sm:text-xs font-extrabold">
+                    <div class="rounded-xl bg-emerald-950/75 border border-emerald-400/45 py-1.5 px-2">
+                        <div class="text-emerald-200/80 text-[9px] sm:text-[10px] uppercase">Thắng</div>
+                        <div id="bet-stat-wins" class="text-emerald-300 text-sm sm:text-base font-black">0</div>
+                    </div>
+                    <div class="rounded-xl bg-red-950/75 border border-red-400/45 py-1.5 px-2">
+                        <div class="text-red-200/80 text-[9px] sm:text-[10px] uppercase">Thua</div>
+                        <div id="bet-stat-losses" class="text-red-300 text-sm sm:text-base font-black">0</div>
+                    </div>
+                    <div class="rounded-xl bg-black/65 border border-amber-400/45 py-1.5 px-2">
+                        <div class="text-amber-200/80 text-[9px] sm:text-[10px] uppercase">Lời / Lỗ</div>
+                        <div id="bet-stat-profit" class="text-yellow-300 text-xs sm:text-sm font-black tabular-nums">0</div>
+                    </div>
+                </div>
+                <div class="overflow-y-auto custom-scroll rounded-xl border border-amber-400/30 max-h-60">
+                    <table class="w-full text-left text-[10px] sm:text-xs border-collapse">
+                        <thead class="bg-black/80 text-amber-200 sticky top-0 uppercase text-[9px] sm:text-[10px]">
+                            <tr>
+                                <th class="px-2 py-2">Phiên / Giờ</th>
+                                <th class="px-2 py-2 text-center">Cửa / Cược</th>
+                                <th class="px-2 py-2 text-center">Kết quả</th>
+                                <th class="px-2 py-2 text-right">Thắng / Thua</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bet-history-table-body" class="divide-y divide-amber-200/10 bg-black/35 text-amber-50"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- MODAL CHAT SV (NHẮN TIN TOÀN SERVER) -->
+    <div id="chat-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-2 sm:p-4">
+        <div class="w-full max-w-md taixiu-board p-1.5">
+            <div class="board-inner p-3 sm:p-4 flex flex-col gap-2.5 max-h-[82vh]">
+                <div class="flex items-center justify-between border-b border-amber-400/35 pb-2">
+                    <h2 class="font-casino text-lg sm:text-xl font-black gold-text">
+                        <i class="fa-solid fa-comments mr-1.5 text-yellow-300"></i>CHAT SV
+                    </h2>
+                    <div class="flex items-center gap-2">
+                        <span id="chat-sync-badge" class="px-2 py-0.5 rounded-full bg-emerald-950 border border-emerald-400/50 text-[9px] font-bold text-emerald-200">Online</span>
+                        <button onclick="closeModal('chat-modal')" class="bronze-icon-btn w-8 h-8 rounded-full flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Danh sách tin nhắn -->
+                <div id="chat-messages" class="flex-1 min-h-[220px] max-h-[340px] overflow-y-auto custom-scroll flex flex-col gap-2 pr-1"></div>
+
+                <!-- Ô nhập tin nhắn -->
+                <form onsubmit="handleSendChat(event)" class="flex items-center gap-1.5 pt-1 border-t border-amber-400/25">
+                    <input id="chat-input" type="text" maxlength="160" placeholder="Nhập tin nhắn gửi mọi người..."
+                        class="flex-1 min-w-0 bg-[#140b04] border border-amber-400/70 focus:border-yellow-300 outline-none rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-amber-50">
+                    <button type="submit"
+                        class="px-3.5 py-2 rounded-xl bg-gradient-to-b from-yellow-300 via-amber-500 to-yellow-700 border border-yellow-100 text-[#1d0e04] font-black text-xs uppercase tracking-wider active:scale-95 transition whitespace-nowrap">
+                        <i class="fa-solid fa-paper-plane mr-1"></i> Gửi
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ADMIN NẠP TIỀN CHO NGƯỜI CHƠI (CHỈ ADMIN manh2010) -->
+    <div id="admin-topup-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm items-center justify-center p-3">
+        <div class="w-full max-w-sm taixiu-board p-1.5">
+            <div class="board-inner p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between border-b border-amber-400/35 pb-2">
+                    <h2 class="font-casino text-lg sm:text-xl font-black gold-text">
+                        <i class="fa-solid fa-crown mr-1.5 text-yellow-300"></i>ADMIN NẠP TIỀN
+                    </h2>
+                    <button onclick="closeModal('admin-topup-modal')" class="bronze-icon-btn w-8 h-8 rounded-full flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label class="text-[11px] font-bold text-amber-200">Chọn người chơi muốn nạp</label>
+                    <select id="admin-user-select"
+                        class="w-full bg-[#140b04] border border-amber-400/70 focus:border-yellow-300 outline-none rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-yellow-200"></select>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <label class="text-[11px] font-bold text-amber-200">Số xu muốn nạp</label>
+                    <input id="admin-amount-input" type="number" min="1" step="1" placeholder="Nhập số xu (VD: 50000)"
+                        class="w-full bg-[#140b04] border border-amber-400/70 focus:border-yellow-300 outline-none rounded-xl px-3 py-2 text-right text-sm font-black text-yellow-300 tabular-nums">
+                </div>
+
+                <div class="grid grid-cols-4 gap-1.5">
+                    <button type="button" onclick="addAdminTopupQuick(10000)" class="chip-btn py-1.5 rounded-lg bg-gradient-to-b from-purple-500 to-purple-900 text-white font-black text-[10px]">+10K</button>
+                    <button type="button" onclick="addAdminTopupQuick(50000)" class="chip-btn py-1.5 rounded-lg bg-gradient-to-b from-orange-500 to-amber-900 text-white font-black text-[10px]">+50K</button>
+                    <button type="button" onclick="addAdminTopupQuick(100000)" class="chip-btn py-1.5 rounded-lg bg-gradient-to-b from-emerald-500 to-emerald-900 text-white font-black text-[10px]">+100K</button>
+                    <button type="button" onclick="addAdminTopupQuick(1000000)" class="chip-btn py-1.5 rounded-lg bg-gradient-to-b from-red-500 to-red-900 text-white font-black text-[10px]">+1M</button>
+                </div>
+
+                <label class="flex items-center gap-2 text-[11px] font-bold text-amber-100/90 cursor-pointer">
+                    <input id="admin-announce-chat" type="checkbox" checked class="accent-yellow-400 w-4 h-4 rounded">
+                    <span>Thông báo nạp tiền lên Chat SV</span>
+                </label>
+
+                <button type="button" onclick="handleAdminTopup()"
+                    class="w-full py-2.5 rounded-xl bg-gradient-to-b from-yellow-300 via-amber-500 to-yellow-700 border border-yellow-100 text-[#1d0e04] font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg active:scale-95 transition">
+                    <i class="fa-solid fa-coins mr-1.5"></i> NẠP TIỀN NGAY
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. BIẾN TRẠNG THÁI & CẤU HÌNH
+        // ==========================================
+        const ROUND_SECONDS = 60;
+        const NEXT_ROUND_SECONDS = 5;
+        const REGISTER_BONUS = 2000;
+        const ADMIN_USERNAME = 'manh2010';
+        const ADMIN_PASSWORD = '';
+        const ADMIN_START_BALANCE = 100000000;
+        const USERS_STORAGE_KEY = 'taixiu_users';
+        const CURRENT_USER_KEY = 'taixiu_current_user';
+        const CHAT_STORAGE_KEY = 'taixiu_chat_messages';
+
+        let currentUser = null;
+        let currentUserRole = 'user';
+        let chatMessages = [];
+        let balance = 0;
+        let sessionId = 4252979;
+        let gameState = 'betting'; // 'betting' | 'shaking' | 'ready_to_open' | 'result'
+        let timeLeft = ROUND_SECONDS;
+        let nextRoundLeft = NEXT_ROUND_SECONDS;
+
+        let countdownTimer = null;
+        let nextRoundTimer = null;
+        let simTimer = null;
+
+        let currentBets = { tai: 0, xiu: 0 };
+        let activeBetSide = null;
+        let pendingBetAmount = 0;
+
+        let simPlayers = { tai: 377, xiu: 579 };
+        let simPools = { tai: 101244000, xiu: 168570600 };
+
+        let currentDice = [6, 5, 4];
+        let history = [];
+        let betHistory = [];
+        let visibleDiceLines = [true, true, true];
+
+        let soundEnabled = true;
+        let squeezeEnabled = true;
+        let audioCtx = null;
+
+        let bowlEl = null;
+        let countdownEl = null;
+        let phaseLabelEl = null;
+        let bowlHintEl = null;
+        let resultBadgeEl = null;
+        let squeezePanel = null;
+
+        // ==========================================
+        // 2. ÂM THANH WEB AUDIO API (AN TOÀN TRY/CATCH)
+        // ==========================================
+        function getAudioContext() {
+            try {
+                if (!audioCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) audioCtx = new AC();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+                return audioCtx;
+            } catch (e) {
+                return null;
+            }
+        }
+        function playTone(freq, duration, type = 'sine', volume = 0.08) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(volume, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+        function playChipSound() { playTone(880, 0.07, 'triangle', 0.06); }
+        function playTickSound() { playTone(620, 0.08, 'square', 0.04); }
+        function playShakeSound() {
+            if (!soundEnabled) return;
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => playTone(200 + Math.random() * 240, 0.06, 'sawtooth', 0.04), i * 140);
+            }
+        }
+        function playWinSound() {
+            [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+                setTimeout(() => playTone(f, 0.18, 'triangle', 0.09), i * 95);
+            });
+        }
+        function playLoseSound() {
+            [330, 277.18, 220].forEach((f, i) => {
+                setTimeout(() => playTone(f, 0.22, 'sawtooth', 0.06), i * 110);
+            });
+        }
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            showToast(soundEnabled ? 'Đã BẬT âm thanh' : 'Đã TẮT âm thanh', 'info');
+            updateMenuLabels();
+        }
+
+        // ==========================================
+        // 3. TIỆN ÍCH, GIAO DIỆN & MODAL
+        // ==========================================
+        function formatMoney(num) {
+            return Math.floor(Number(num) || 0).toLocaleString('en-US');
+        }
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const el = document.createElement('div');
+            let bg = 'bg-black/90 border-amber-400 text-amber-200';
+            if (type === 'win') bg = 'bg-emerald-900/95 border-yellow-300 text-yellow-200';
+            if (type === 'lose') bg = 'bg-red-900/95 border-red-300 text-white';
+            el.className = `toast-anim fixed left-1/2 top-0 px-4 py-1.5 rounded-full border-2 text-xs font-black shadow-2xl whitespace-nowrap ${bg}`;
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 2600);
+        }
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            if (id === 'kids-menu-modal') updateMenuLabels();
+            if (id === 'history-modal') renderCharts();
+        }
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+        function updateMenuLabels() {
+            const s = document.getElementById('menu-sound-status');
+            if (s) {
+                s.textContent = soundEnabled ? 'ĐANG BẬT' : 'ĐANG TẮT';
+                s.className = `px-3 py-0.5 rounded-full text-white text-xs font-black ${soundEnabled ? 'bg-emerald-600' : 'bg-red-600'}`;
+            }
+            const q = document.getElementById('menu-squeeze-status');
+            if (q) {
+                q.textContent = squeezeEnabled ? 'ĐANG BẬT' : 'ĐANG TẮT';
+                q.className = `px-3 py-0.5 rounded-full text-white text-xs font-black ${squeezeEnabled ? 'bg-emerald-600' : 'bg-red-600'}`;
+            }
+            const authBtn = document.getElementById('menu-auth-btn');
+            if (authBtn) {
+                if (currentUser) {
+                    authBtn.className = 'w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-red-800 to-red-950 border-2 border-red-400/70 text-white font-extrabold text-sm flex items-center justify-center gap-2 active:scale-95 transition';
+                    authBtn.innerHTML = '<i class="fa-solid fa-right-from-bracket text-amber-200"></i> Đăng xuất';
+                } else {
+                    authBtn.className = 'w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-yellow-400 to-amber-700 border-2 border-yellow-100 text-[#1d0e04] font-extrabold text-sm flex items-center justify-center gap-2 active:scale-95 transition';
+                    authBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Đăng nhập / Đăng ký';
+                }
+            }
+            const menuAdminBtn = document.getElementById('menu-admin-topup-btn');
+            if (menuAdminBtn) {
+                const isAdmin = currentUser === ADMIN_USERNAME;
+                menuAdminBtn.classList.toggle('hidden', !isAdmin);
+                menuAdminBtn.classList.toggle('flex', isAdmin);
+            }
+        }
+        function handleMenuAuthAction() {
+            if (currentUser) {
+                logoutAccount();
+            } else {
+                closeModal('kids-menu-modal');
+                switchAuthTab('login');
+                openModal('auth-modal');
+            }
+        }
+
+        // ==========================================
+        // 4. QUẢN LÝ TÀI KHOẢN (ĐĂNG NHẬP / ĐĂNG KÝ)
+        // ==========================================
+        function getUsers() {
+            try {
+                const raw = localStorage.getItem(USERS_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : {};
+                return (parsed && typeof parsed === 'object') ? parsed : {};
+            } catch (e) {
+                return {};
+            }
+        }
+        function saveUsers(users) {
+            try { localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users)); } catch (e) {}
+        }
+        function ensureAdminAccount() {
+            const users = getUsers();
+            if (!users[ADMIN_USERNAME]) {
+                users[ADMIN_USERNAME] = {
+                    password: ADMIN_PASSWORD,
+                    balance: ADMIN_START_BALANCE,
+                    role: 'admin'
+                };
+                saveUsers(users);
+            } else {
+                users[ADMIN_USERNAME].role = 'admin';
+                if (!users[ADMIN_USERNAME].password) users[ADMIN_USERNAME].password = ADMIN_PASSWORD;
+                saveUsers(users);
+            }
+        }
+        function isAdminUser() {
+            return currentUser === ADMIN_USERNAME;
+        }
+        function getBetHistoryKey(username) {
+            return `taixiu_bet_history_${username}`;
+        }
+        function loadBetHistory() {
+            if (!currentUser) {
+                betHistory = [];
+                return;
+            }
+            try {
+                const raw = localStorage.getItem(getBetHistoryKey(currentUser));
+                const parsed = raw ? JSON.parse(raw) : [];
+                betHistory = Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                betHistory = [];
+            }
+        }
+        function saveBetHistory() {
+            if (!currentUser) return;
+            try { localStorage.setItem(getBetHistoryKey(currentUser), JSON.stringify(betHistory)); } catch (e) {}
+        }
+        function syncCurrentUserBalance() {
+            if (!currentUser) return;
+            const users = getUsers();
+            if (users[currentUser]) {
+                users[currentUser].balance = balance;
+                saveUsers(users);
+            }
+        }
+        function handleUserBadgeClick() {
+            if (!currentUser) {
+                switchAuthTab('login');
+                openModal('auth-modal');
+            } else {
+                openModal('kids-menu-modal');
+            }
+        }
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('login-form');
+            const regForm = document.getElementById('register-form');
+            const tabLogin = document.getElementById('auth-tab-login');
+            const tabReg = document.getElementById('auth-tab-register');
+            if (tab === 'register') {
+                loginForm.classList.add('hidden');
+                loginForm.classList.remove('flex');
+                regForm.classList.remove('hidden');
+                regForm.classList.add('flex');
+                tabReg.className = 'py-1.5 rounded-full bg-gradient-to-b from-yellow-300 to-amber-600 text-[#1d0e04] transition';
+                tabLogin.className = 'py-1.5 rounded-full text-amber-200 hover:text-white transition';
+            } else {
+                regForm.classList.add('hidden');
+                regForm.classList.remove('flex');
+                loginForm.classList.remove('hidden');
+                loginForm.classList.add('flex');
+                tabLogin.className = 'py-1.5 rounded-full bg-gradient-to-b from-yellow-300 to-amber-600 text-[#1d0e04] transition';
+                tabReg.className = 'py-1.5 rounded-full text-amber-200 hover:text-white transition';
+            }
+        }
+        function handleRegister(e) {
+            e.preventDefault();
+            const username = document.getElementById('register-username').value.trim();
+            const password = document.getElementById('register-password').value;
+            const confirmPw = document.getElementById('register-confirm').value;
+
+            if (username.length < 3 || username.length > 16) {
+                showToast('Tên đăng nhập phải từ 3–16 ký tự!', 'lose');
+                return;
+            }
+            if (password.length < 4) {
+                showToast('Mật khẩu phải từ 4 ký tự trở lên!', 'lose');
+                return;
+            }
+            if (password !== confirmPw) {
+                showToast('Mật khẩu nhập lại không khớp!', 'lose');
+                return;
+            }
+
+            const users = getUsers();
+            if (users[username]) {
+                showToast('Tên đăng nhập đã tồn tại!', 'lose');
+                return;
+            }
+
+            users[username] = { password, balance: REGISTER_BONUS, role: 'user' };
+            saveUsers(users);
+            currentUser = username;
+            currentUserRole = 'user';
+            balance = REGISTER_BONUS;
+            try { localStorage.setItem(CURRENT_USER_KEY, currentUser); } catch (err) {}
+
+            document.getElementById('register-form').reset();
+            closeModal('auth-modal');
+            playWinSound();
+            showToast(`🎁 Đăng ký thành công! +${formatMoney(REGISTER_BONUS)} xu`, 'win');
+            loadBetHistory();
+            renderBetHistory();
+            updateUI();
+            if (window.taixiuCloud) window.taixiuCloud.syncUser(username, users[username]);
+        }
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+            ensureAdminAccount();
+            const users = getUsers();
+
+            if (!users[username] || users[username].password !== password) {
+                showToast('Sai tên đăng nhập hoặc mật khẩu!', 'lose');
+                return;
+            }
+
+            currentUser = username;
+            currentUserRole = users[username].role || (username === ADMIN_USERNAME ? 'admin' : 'user');
+            balance = Number(users[username].balance) || 0;
+            try { localStorage.setItem(CURRENT_USER_KEY, currentUser); } catch (err) {}
+
+            document.getElementById('login-form').reset();
+            closeModal('auth-modal');
+            playChipSound();
+            showToast(username === ADMIN_USERNAME ? '👑 Chào mừng ADMIN manh2010!' : `Chào mừng ${currentUser}!`, 'win');
+            loadBetHistory();
+            renderBetHistory();
+            updateUI();
+            if (window.taixiuCloud) window.taixiuCloud.syncUser(username, users[username]);
+        }
+        function logoutAccount() {
+            syncCurrentUserBalance();
+            currentUser = null;
+            currentUserRole = 'user';
+            balance = 0;
+            betHistory = [];
+            currentBets = { tai: 0, xiu: 0 };
+            cancelBetPanel();
+            try { localStorage.removeItem(CURRENT_USER_KEY); } catch (err) {}
+            closeModal('kids-menu-modal');
+            renderBetHistory();
+            updateUI();
+            switchAuthTab('login');
+            openModal('auth-modal');
+            showToast('Đã đăng xuất tài khoản', 'info');
+        }
+
+        // ==========================================
+        // 4B. CHAT SV & ADMIN NẠP TIỀN
+        // ==========================================
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+        function loadChatMessages() {
+            try {
+                const raw = localStorage.getItem(CHAT_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                chatMessages = Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                chatMessages = [];
+            }
+            if (chatMessages.length === 0) {
+                chatMessages = [{
+                    username: ADMIN_USERNAME,
+                    role: 'admin',
+                    text: 'Chào mừng mọi người đến với Tài Xỉu Hoàng Gia! Chúc anh em thắng lớn 👑',
+                    time: 'Hệ thống',
+                    ts: Date.now()
+                }];
+                saveChatMessages();
+            }
+        }
+        function saveChatMessages() {
+            try {
+                localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(chatMessages.slice(-80)));
+            } catch (e) {}
+        }
+        function renderChatMessages() {
+            const box = document.getElementById('chat-messages');
+            if (!box) return;
+            box.innerHTML = chatMessages.slice(-80).map(msg => {
+                const isAdmin = msg.role === 'admin' || msg.username === ADMIN_USERNAME;
+                const isSystem = msg.role === 'system';
+                if (isSystem) {
+                    return `<div class="text-center py-1 px-2.5 rounded-full bg-emerald-950/80 border border-emerald-400/40 text-[10px] font-bold text-emerald-200 mx-auto max-w-[95%]">${escapeHtml(msg.text)}</div>`;
+                }
+                const isMe = currentUser && msg.username === currentUser;
+                const badge = isAdmin
+                    ? `<span class="px-1.5 py-0.5 rounded bg-gradient-to-r from-red-600 to-amber-500 text-white text-[8px] font-black tracking-wider shadow-[0_0_8px_rgba(250,204,21,0.85)]">ADMIN</span>`
+                    : '';
+                return `
+                    <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+                        <div class="flex items-center gap-1.5 text-[10px] font-bold px-1 mb-0.5">
+                            ${badge}
+                            <span class="${isAdmin ? 'text-yellow-300' : 'text-amber-200'}">${escapeHtml(msg.username)}</span>
+                            <span class="text-[9px] text-amber-100/50">${escapeHtml(msg.time || '')}</span>
+                        </div>
+                        <div class="px-3 py-1.5 rounded-2xl text-xs font-medium max-w-[88%] break-words border ${
+                            isAdmin
+                                ? 'bg-gradient-to-r from-amber-900/90 to-red-950/90 border-yellow-300/75 text-yellow-100'
+                                : isMe
+                                    ? 'bg-amber-600/80 border-yellow-300/60 text-white'
+                                    : 'bg-black/65 border-amber-400/35 text-amber-50'
+                        }">${escapeHtml(msg.text)}</div>
+                    </div>`;
+            }).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+        function openChatModal() {
+            openModal('chat-modal');
+            renderChatMessages();
+            setTimeout(() => {
+                const inp = document.getElementById('chat-input');
+                if (inp) inp.focus();
+            }, 80);
+        }
+        function pushChatMessage(msgObj) {
+            chatMessages.push(msgObj);
+            if (chatMessages.length > 80) chatMessages = chatMessages.slice(-80);
+            saveChatMessages();
+            renderChatMessages();
+            if (window.taixiuCloud) window.taixiuCloud.sendChat(msgObj);
+        }
+        function handleSendChat(e) {
+            e.preventDefault();
+            if (!currentUser) {
+                closeModal('chat-modal');
+                showToast('Vui lòng đăng nhập để chat!', 'info');
+                switchAuthTab('login');
+                openModal('auth-modal');
+                return;
+            }
+            const inp = document.getElementById('chat-input');
+            const text = (inp.value || '').trim();
+            if (!text) return;
+            const now = new Date();
+            const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            pushChatMessage({
+                username: currentUser,
+                role: isAdminUser() ? 'admin' : 'user',
+                text,
+                time: timeStr,
+                ts: Date.now()
+            });
+            inp.value = '';
+            playChipSound();
+        }
+        function openAdminTopupModal() {
+            if (!isAdminUser()) {
+                showToast('Chỉ tài khoản Admin mới được phép!', 'lose');
+                return;
+            }
+            populateAdminUserSelect();
+            const amtInp = document.getElementById('admin-amount-input');
+            if (amtInp) amtInp.value = '';
+            openModal('admin-topup-modal');
+        }
+        function populateAdminUserSelect() {
+            const sel = document.getElementById('admin-user-select');
+            if (!sel) return;
+            const users = getUsers();
+            const names = Object.keys(users).sort();
+            sel.innerHTML = names.map(name => {
+                const bal = Number(users[name].balance) || 0;
+                const tag = name === ADMIN_USERNAME ? ' [ADMIN]' : '';
+                return `<option value="${escapeHtml(name)}">${escapeHtml(name)}${tag} — ${formatMoney(bal)} xu</option>`;
+            }).join('');
+        }
+        function addAdminTopupQuick(amount) {
+            const amtInp = document.getElementById('admin-amount-input');
+            if (!amtInp) return;
+            const cur = parseInt(amtInp.value, 10) || 0;
+            amtInp.value = cur + amount;
+            playChipSound();
+        }
+        function handleAdminTopup() {
+            if (!isAdminUser()) {
+                showToast('Không có quyền Admin!', 'lose');
+                return;
+            }
+            const sel = document.getElementById('admin-user-select');
+            const amtInp = document.getElementById('admin-amount-input');
+            const announce = document.getElementById('admin-announce-chat');
+            const targetUser = sel ? sel.value : '';
+            const amount = parseInt(amtInp ? amtInp.value : '0', 10);
+
+            if (!targetUser) {
+                showToast('Vui lòng chọn người chơi!', 'lose');
+                return;
+            }
+            if (!amount || amount <= 0) {
+                showToast('Vui lòng nhập số xu hợp lệ!', 'lose');
+                return;
+            }
+
+            const users = getUsers();
+            if (!users[targetUser]) {
+                showToast('Không tìm thấy người chơi này!', 'lose');
+                return;
+            }
+            users[targetUser].balance = (Number(users[targetUser].balance) || 0) + amount;
+            saveUsers(users);
+
+            if (targetUser === currentUser) {
+                balance = users[targetUser].balance;
+            }
+            if (window.taixiuCloud) window.taixiuCloud.syncUser(targetUser, users[targetUser]);
+
+            if (announce && announce.checked) {
+                const now = new Date();
+                const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+                pushChatMessage({
+                    username: 'Hệ thống',
+                    role: 'system',
+                    text: `👑 Admin ${ADMIN_USERNAME} đã nạp +${formatMoney(amount)} xu cho ${targetUser}!`,
+                    time: timeStr,
+                    ts: Date.now()
+                });
+            }
+
+            playWinSound();
+            showToast(`Đã nạp +${formatMoney(amount)} xu cho ${targetUser}!`, 'win');
+            populateAdminUserSelect();
+            if (amtInp) amtInp.value = '';
+            updateUI();
+        }
+
+        // ==========================================
+        // 5. VẼ XÚC XẮC SVG & DỮ LIỆU MẪU
+        // ==========================================
+        function renderDice(diceArr) {
+            const pipCoords = {
+                1: [{ cx: 50, cy: 50, r: 22, red: true }],
+                2: [{ cx: 29, cy: 29, r: 12.5 }, { cx: 71, cy: 71, r: 12.5 }],
+                3: [{ cx: 26, cy: 26, r: 11.5 }, { cx: 50, cy: 50, r: 11.5 }, { cx: 74, cy: 74, r: 11.5 }],
+                4: [
+                    { cx: 29, cy: 29, r: 12.5, red: true },
+                    { cx: 71, cy: 29, r: 12.5, red: true },
+                    { cx: 29, cy: 71, r: 12.5, red: true },
+                    { cx: 71, cy: 71, r: 12.5, red: true }
+                ],
+                5: [
+                    { cx: 27, cy: 27, r: 11 },
+                    { cx: 73, cy: 27, r: 11 },
+                    { cx: 50, cy: 50, r: 11.5 },
+                    { cx: 27, cy: 73, r: 11 },
+                    { cx: 73, cy: 73, r: 11 }
+                ],
+                6: [
+                    { cx: 30, cy: 24, r: 10.5 },
+                    { cx: 70, cy: 24, r: 10.5 },
+                    { cx: 30, cy: 50, r: 10.5 },
+                    { cx: 70, cy: 50, r: 10.5 },
+                    { cx: 30, cy: 76, r: 10.5 },
+                    { cx: 70, cy: 76, r: 10.5 }
+                ]
+            };
+            diceArr.forEach((val, idx) => {
+                const dieEl = document.getElementById(`dice-${idx + 1}`);
+                if (!dieEl) return;
+                dieEl.classList.add('dice-cube');
+                const pips = pipCoords[val] || pipCoords[1];
+                const circles = pips.map(p =>
+                    `<circle cx="${p.cx}" cy="${p.cy}" r="${p.r}" class="${p.red ? 'dice-pip-red' : 'dice-pip-dark'}"/>`
+                ).join('');
+                dieEl.innerHTML = `<svg viewBox="0 0 100 100" aria-label="Xúc xắc mặt ${val}">${circles}</svg>`;
+            });
+        }
+        function createSampleHistory() {
+            const list = [];
+            let id = 4252961;
+            for (let i = 0; i < 18; i++) {
+                const d1 = Math.floor(Math.random() * 6) + 1;
+                const d2 = Math.floor(Math.random() * 6) + 1;
+                const d3 = Math.floor(Math.random() * 6) + 1;
+                const sum = d1 + d2 + d3;
+                list.push({
+                    sessionId: id++,
+                    outcome: sum >= 11 ? 'tai' : 'xiu',
+                    sum,
+                    dice: [d1, d2, d3]
+                });
+            }
+            return list;
+        }
+        function updateUI() {
+            const bal = document.getElementById('balance-display');
+            if (bal) bal.textContent = formatMoney(balance);
+            const pBal = document.getElementById('panel-balance');
+            if (pBal) pBal.textContent = formatMoney(balance);
+            const uDisp = document.getElementById('username-display');
+            if (uDisp) uDisp.textContent = currentUser ? currentUser : 'Đăng nhập';
+            const sId = document.getElementById('session-id-display');
+            if (sId) sId.textContent = sessionId;
+
+            const hAdminBtn = document.getElementById('header-admin-btn');
+            if (hAdminBtn) {
+                const isAdmin = isAdminUser();
+                hAdminBtn.classList.toggle('hidden', !isAdmin);
+                hAdminBtn.classList.toggle('flex', isAdmin);
+            }
+
+            const aTai = document.getElementById('amount-tai');
+            if (aTai) aTai.textContent = formatMoney(currentBets.tai);
+            const aXiu = document.getElementById('amount-xiu');
+            if (aXiu) aXiu.textContent = formatMoney(currentBets.xiu);
+
+            const plTai = document.getElementById('players-tai');
+            if (plTai) plTai.textContent = simPlayers.tai;
+            const plXiu = document.getElementById('players-xiu');
+            if (plXiu) plXiu.textContent = simPlayers.xiu;
+
+            const poTai = document.getElementById('pool-tai');
+            if (poTai) poTai.textContent = formatMoney(simPools.tai + currentBets.tai);
+            const poXiu = document.getElementById('pool-xiu');
+            if (poXiu) poXiu.textContent = formatMoney(simPools.xiu + currentBets.xiu);
+
+            const isBetting = gameState === 'betting';
+            const lockedTai = currentBets.xiu > 0;
+            const lockedXiu = currentBets.tai > 0;
+            const cardTai = document.getElementById('bet-tai');
+            const cardXiu = document.getElementById('bet-xiu');
+            const bTai = document.getElementById('btn-bet-tai');
+            const bXiu = document.getElementById('btn-bet-xiu');
+            if (cardTai) cardTai.classList.toggle('opacity-50', lockedTai);
+            if (cardXiu) cardXiu.classList.toggle('opacity-50', lockedXiu);
+            if (bTai) {
+                bTai.disabled = !isBetting;
+                bTai.classList.toggle('opacity-50', lockedTai);
+            }
+            if (bXiu) {
+                bXiu.disabled = !isBetting;
+                bXiu.classList.toggle('opacity-50', lockedXiu);
+            }
+
+            syncCurrentUserBalance();
+            try {
+                localStorage.setItem('taixiu_session_id', String(sessionId));
+                localStorage.setItem('taixiu_history', JSON.stringify(history));
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // 6. BẢNG ĐẶT CƯỢC (CHỈ MỞ KHI BẤM TÀI / XỈU)
+        // ==========================================
+        function openBetPanel(side) {
+            if (!currentUser) {
+                showToast('Vui lòng đăng nhập để đặt cược!', 'info');
+                switchAuthTab('login');
+                openModal('auth-modal');
+                return;
+            }
+            if (gameState !== 'betting') {
+                showToast('Đã khóa cược! Vui lòng chờ phiên mới.', 'info');
+                return;
+            }
+            const oppositeSide = side === 'tai' ? 'xiu' : 'tai';
+            if (currentBets[oppositeSide] > 0) {
+                showToast('Mỗi phiên chỉ được cược 1 cửa (TÀI hoặc XỈU)!', 'lose');
+                return;
+            }
+            activeBetSide = side;
+            pendingBetAmount = 0;
+
+            const panel = document.getElementById('bet-control-panel');
+            panel.classList.remove('hidden', 'bet-panel-active-tai', 'bet-panel-active-xiu');
+            panel.classList.add('flex');
+
+            const badge = document.getElementById('bet-target-badge');
+            if (side === 'tai') {
+                panel.classList.add('bet-panel-active-tai');
+                badge.textContent = 'ĐẶT CƯỢC TÀI';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-yellow-400 text-[#1d0e04] shadow whitespace-nowrap';
+            } else {
+                panel.classList.add('bet-panel-active-xiu');
+                badge.textContent = 'ĐẶT CƯỢC XỈU';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-white text-[#1d0e04] shadow whitespace-nowrap';
+            }
+            const input = document.getElementById('bet-amount-input');
+            input.value = '';
+            playChipSound();
+        }
+        function addPendingChip(val) {
+            pendingBetAmount = Math.min(balance, pendingBetAmount + val);
+            document.getElementById('bet-amount-input').value = pendingBetAmount > 0 ? formatMoney(pendingBetAmount) : '';
+            playChipSound();
+        }
+        function resetPendingBet() {
+            pendingBetAmount = 0;
+            document.getElementById('bet-amount-input').value = '';
+            playChipSound();
+        }
+        function cancelBetPanel() {
+            activeBetSide = null;
+            pendingBetAmount = 0;
+            const panel = document.getElementById('bet-control-panel');
+            if (panel) {
+                panel.classList.remove('flex', 'bet-panel-active-tai', 'bet-panel-active-xiu');
+                panel.classList.add('hidden');
+            }
+            const input = document.getElementById('bet-amount-input');
+            if (input) input.value = '';
+        }
+        function confirmBet() {
+            if (!currentUser) {
+                showToast('Vui lòng đăng nhập để đặt cược!', 'info');
+                switchAuthTab('login');
+                openModal('auth-modal');
+                return;
+            }
+            if (gameState !== 'betting' || !activeBetSide) return;
+            const oppositeSide = activeBetSide === 'tai' ? 'xiu' : 'tai';
+            if (currentBets[oppositeSide] > 0) {
+                showToast('Mỗi phiên chỉ được cược 1 cửa (TÀI hoặc XỈU)!', 'lose');
+                return;
+            }
+            if (pendingBetAmount <= 0) {
+                showToast('Vui lòng nhập hoặc chọn số tiền cược!', 'info');
+                return;
+            }
+            if (pendingBetAmount > balance) {
+                showToast('Số dư không đủ!', 'lose');
+                return;
+            }
+            balance -= pendingBetAmount;
+            currentBets[activeBetSide] += pendingBetAmount;
+            showToast(`Đã đặt ${formatMoney(pendingBetAmount)} xu vào ${activeBetSide === 'tai' ? 'TÀI' : 'XỈU'}!`, 'win');
+            playChipSound();
+            cancelBetPanel();
+            updateUI();
+        }
+        function toggleSqueezeMode() {
+            squeezeEnabled = !squeezeEnabled;
+            const btn = document.getElementById('btn-squeeze-toggle');
+            if (btn) btn.classList.toggle('active', squeezeEnabled);
+            showToast(squeezeEnabled ? 'Đã BẬT chế độ Nặn bát' : 'Đã TẮT Nặn bát (tự mở)', 'info');
+            updateMenuLabels();
+        }
+
+        // ==========================================
+        // 7. ĐẾM NGƯỢC 60S & LẮC BÁT
+        // ==========================================
+        function resetSimStats() {
+            simPlayers = { tai: 200 + Math.floor(Math.random() * 200), xiu: 200 + Math.floor(Math.random() * 200) };
+            simPools = { tai: 30000000 + Math.floor(Math.random() * 40000000), xiu: 30000000 + Math.floor(Math.random() * 40000000) };
+        }
+        function startBettingCountdown() {
+            clearInterval(countdownTimer);
+            clearInterval(nextRoundTimer);
+            clearInterval(simTimer);
+
+            timeLeft = ROUND_SECONDS;
+            phaseLabelEl.textContent = 'Đang cược';
+            phaseLabelEl.className = 'text-[8px] sm:text-[10px] font-extrabold text-amber-300/90 uppercase tracking-wider leading-none mb-0.5';
+            countdownEl.className = 'font-casino text-4xl sm:text-7xl font-black gold-text leading-none tabular-nums';
+            countdownEl.textContent = String(timeLeft).padStart(2, '0');
+
+            simTimer = setInterval(() => {
+                if (gameState !== 'betting') return;
+                simPlayers.tai += Math.floor(Math.random() * 6) + 1;
+                simPlayers.xiu += Math.floor(Math.random() * 6) + 1;
+                simPools.tai += (Math.floor(Math.random() * 14) + 2) * 100000;
+                simPools.xiu += (Math.floor(Math.random() * 14) + 2) * 100000;
+                const plT = document.getElementById('players-tai');
+                const plX = document.getElementById('players-xiu');
+                const poT = document.getElementById('pool-tai');
+                const poX = document.getElementById('pool-xiu');
+                if (plT) plT.textContent = simPlayers.tai;
+                if (plX) plX.textContent = simPlayers.xiu;
+                if (poT) poT.textContent = formatMoney(simPools.tai + currentBets.tai);
+                if (poX) poX.textContent = formatMoney(simPools.xiu + currentBets.xiu);
+            }, 1000);
+
+            countdownTimer = setInterval(() => {
+                try {
+                    timeLeft--;
+                    countdownEl.textContent = String(Math.max(0, timeLeft)).padStart(2, '0');
+                    if (timeLeft > 0 && timeLeft <= 5) {
+                        countdownEl.className = 'font-casino text-4xl sm:text-7xl font-black text-red-400 leading-none tabular-nums animate-pulse';
+                        phaseLabelEl.textContent = 'Sắp hết!';
+                        phaseLabelEl.className = 'text-[8px] sm:text-[10px] font-extrabold text-red-400 uppercase tracking-wider leading-none mb-0.5';
+                        playTickSound();
+                    }
+                    if (timeLeft <= 0) {
+                        clearInterval(countdownTimer);
+                        clearInterval(simTimer);
+                        startShaking();
+                    }
+                } catch (e) {}
+            }, 1000);
+        }
+
+        function startShaking() {
+            gameState = 'shaking';
+            cancelBetPanel();
+            updateUI();
+            resetSqueezeUI();
+            bowlEl.classList.remove('opened');
+            bowlEl.classList.add('shaking');
+            phaseLabelEl.textContent = 'Lắc...';
+            countdownEl.className = 'font-casino text-lg sm:text-2xl font-black gold-text leading-tight text-center';
+            countdownEl.textContent = 'LẮC BÁT';
+            if (bowlHintEl) bowlHintEl.textContent = 'Đang khóa cược';
+            playShakeSound();
+
+            currentDice = [
+                Math.floor(Math.random() * 6) + 1,
+                Math.floor(Math.random() * 6) + 1,
+                Math.floor(Math.random() * 6) + 1
+            ];
+            renderDice(currentDice);
+
+            setTimeout(() => {
+                bowlEl.classList.remove('shaking');
+                gameState = 'ready_to_open';
+                if (!squeezeEnabled) {
+                    openBowl();
+                    return;
+                }
+                phaseLabelEl.textContent = 'Nặn bát';
+                countdownEl.className = 'font-casino text-lg sm:text-2xl font-black gold-text leading-tight text-center';
+                countdownEl.textContent = 'MỞ BÁT';
+                if (bowlHintEl) bowlHintEl.textContent = 'Kéo nắp bát ra ngoài!';
+                resultBadgeEl.innerHTML = `<span class="px-2.5 py-0.5 rounded-full bg-red-900/90 border border-yellow-300 text-[9px] sm:text-[11px] font-bold text-yellow-200 whitespace-nowrap">Kéo mở #${sessionId}</span>`;
+                squeezePanel.classList.remove('hidden');
+                squeezePanel.classList.add('flex');
+            }, 1200);
+        }
+
+        // ==========================================
+        // 8. KÉO MỞ BÁT TỰ DO MỌI HƯỚNG (KHÔNG BỊ MỜ)
+        // ==========================================
+        function resetSqueezeUI() {
+            bowlEl.classList.remove('dragging', 'opened');
+            bowlEl.style.display = '';
+            bowlEl.style.transform = 'translate3d(0, 0, 0)';
+            bowlEl.style.opacity = '1';
+            if (squeezePanel) {
+                squeezePanel.classList.add('hidden');
+                squeezePanel.classList.remove('flex');
+            }
+        }
+        function initSqueezeControls() {
+            let isDragging = false;
+            let startX = 0;
+            let startY = 0;
+
+            const onDown = (e) => {
+                if (gameState !== 'ready_to_open') return;
+                isDragging = true;
+                startX = e.clientX;
+                startY = e.clientY;
+                bowlEl.classList.add('dragging');
+                bowlEl.style.opacity = '1';
+                try { e.target.setPointerCapture(e.pointerId); } catch (err) {}
+            };
+            const onMove = (e) => {
+                if (!isDragging || gameState !== 'ready_to_open') return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                bowlEl.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+                bowlEl.style.opacity = '1';
+
+                const dist = Math.hypot(dx, dy);
+                const diameter = bowlEl.offsetWidth || 150;
+                if (dist >= diameter * 0.65) {
+                    isDragging = false;
+                    bowlEl.classList.remove('dragging');
+                    openBowl();
+                }
+            };
+            const onUp = () => {
+                if (!isDragging) return;
+                isDragging = false;
+                bowlEl.classList.remove('dragging');
+                if (gameState === 'ready_to_open') {
+                    bowlEl.style.transform = 'translate3d(0, 0, 0)';
+                    bowlEl.style.opacity = '1';
+                }
+            };
+
+            bowlEl.addEventListener('pointerdown', onDown);
+            window.addEventListener('pointermove', onMove);
+            window.addEventListener('pointerup', onUp);
+            window.addEventListener('pointercancel', onUp);
+        }
+
+        function openBowl() {
+            if (gameState !== 'ready_to_open') return;
+            gameState = 'result';
+            if (squeezePanel) {
+                squeezePanel.classList.add('hidden');
+                squeezePanel.classList.remove('flex');
+            }
+            bowlEl.classList.remove('dragging');
+            bowlEl.style.transform = '';
+            bowlEl.classList.add('opened');
+
+            const sum = currentDice[0] + currentDice[1] + currentDice[2];
+            const outcome = sum >= 11 ? 'tai' : 'xiu';
+            const label = outcome === 'tai' ? `TÀI • ${sum} ĐIỂM` : `XỈU • ${sum} ĐIỂM`;
+
+            document.getElementById(`bet-${outcome}`).classList.add('win-highlight');
+            resultBadgeEl.innerHTML = `<span class="px-2.5 sm:px-4 py-0.5 rounded-full border-2 font-black text-[10px] sm:text-xs shadow-lg whitespace-nowrap ${outcome === 'tai' ? 'bg-black text-yellow-300 border-yellow-300' : 'bg-white text-[#1d0e04] border-amber-500'}">${label}</span>`;
+
+            let payout = 0;
+            if (outcome === 'tai' && currentBets.tai > 0) payout += currentBets.tai * 2;
+            if (outcome === 'xiu' && currentBets.xiu > 0) payout += currentBets.xiu * 2;
+            const totalBet = currentBets.tai + currentBets.xiu;
+            const profit = payout - totalBet;
+            balance += payout;
+
+            if (totalBet > 0) {
+                const chosenSide = currentBets.tai > 0 ? 'tai' : 'xiu';
+                const status = profit > 0 ? 'win' : 'lose';
+                const now = new Date();
+                const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+                betHistory.unshift({
+                    sessionId,
+                    time: timeStr,
+                    side: chosenSide,
+                    amount: totalBet,
+                    sum,
+                    dice: [...currentDice],
+                    outcome,
+                    status,
+                    profit
+                });
+                if (betHistory.length > 50) betHistory.pop();
+                saveBetHistory();
+                renderBetHistory();
+
+                if (profit > 0) { playWinSound(); showToast(`🎉 THẮNG +${formatMoney(profit)} xu!`, 'win'); }
+                else if (profit === 0) { showToast('HÒA TIỀN', 'info'); }
+                else { playLoseSound(); showToast(`THUA -${formatMoney(Math.abs(profit))} xu`, 'lose'); }
+            }
+
+            history.push({ sessionId, outcome, sum, dice: [...currentDice] });
+            if (history.length > 30) history.shift();
+            renderHistory();
+            updateUI();
+
+            nextRoundLeft = NEXT_ROUND_SECONDS;
+            clearInterval(nextRoundTimer);
+            nextRoundTimer = setInterval(() => {
+                nextRoundLeft--;
+                if (nextRoundLeft <= 0) {
+                    clearInterval(nextRoundTimer);
+                    resetForNewRound();
+                } else {
+                    resultBadgeEl.innerHTML = `<span class="px-2.5 sm:px-4 py-0.5 rounded-full bg-black/75 border border-amber-400/60 text-amber-200 font-bold text-[10px] sm:text-xs whitespace-nowrap">${label} • ${nextRoundLeft}s</span>`;
+                }
+            }, 1000);
+        }
+
+        function resetForNewRound() {
+            clearInterval(nextRoundTimer);
+            sessionId++;
+            gameState = 'betting';
+            currentBets = { tai: 0, xiu: 0 };
+            document.querySelectorAll('.side-card').forEach(z => z.classList.remove('win-highlight'));
+            resetSqueezeUI();
+            resetSimStats();
+            if (bowlHintEl) bowlHintEl.textContent = 'Tự động lắc khi hết giờ';
+            resultBadgeEl.innerHTML = `<span class="px-2.5 sm:px-3.5 py-0.5 rounded-full bg-black/65 border border-amber-400/45 text-[9px] sm:text-[11px] font-bold text-amber-200 whitespace-nowrap">Mời đặt cược</span>`;
+            updateUI();
+            startBettingCountdown();
+        }
+
+        // ==========================================
+        // 9. SOI CẦU BIỂU ĐỒ ĐƯỜNG SVG, DANH SÁCH & LỊCH SỬ CƯỢC
+        // ==========================================
+        function switchHistoryTab(tab) {
+            const chartView = document.getElementById('history-view-chart');
+            const listView = document.getElementById('history-view-list');
+            const betsView = document.getElementById('history-view-bets');
+            const btnChart = document.getElementById('tab-btn-chart');
+            const btnList = document.getElementById('tab-btn-list');
+            const btnBets = document.getElementById('tab-btn-bets');
+            const activeCls = 'px-2.5 py-1 rounded-full bg-amber-500 text-[#1d0e04] transition';
+            const inactiveCls = 'px-2.5 py-1 rounded-full text-amber-200 hover:text-white transition';
+
+            chartView.classList.add('hidden');
+            listView.classList.add('hidden');
+            betsView.classList.add('hidden');
+            betsView.classList.remove('flex');
+            btnChart.className = inactiveCls;
+            btnList.className = inactiveCls;
+            btnBets.className = inactiveCls;
+
+            if (tab === 'chart') {
+                chartView.classList.remove('hidden');
+                btnChart.className = activeCls;
+            } else if (tab === 'list') {
+                listView.classList.remove('hidden');
+                btnList.className = activeCls;
+            } else if (tab === 'bets') {
+                betsView.classList.remove('hidden');
+                betsView.classList.add('flex');
+                btnBets.className = activeCls;
+                renderBetHistory();
+            }
+        }
+        function openBetHistoryModal() {
+            openModal('history-modal');
+            switchHistoryTab('bets');
+        }
+        function renderBetHistory() {
+            const tbody = document.getElementById('bet-history-table-body');
+            const winsEl = document.getElementById('bet-stat-wins');
+            const lossesEl = document.getElementById('bet-stat-losses');
+            const profitEl = document.getElementById('bet-stat-profit');
+            if (!tbody || !winsEl || !lossesEl || !profitEl) return;
+
+            let wins = 0;
+            let losses = 0;
+            let netProfit = 0;
+
+            betHistory.forEach(item => {
+                if (item.status === 'win') wins++;
+                else losses++;
+                netProfit += Number(item.profit) || 0;
+            });
+
+            winsEl.textContent = wins;
+            lossesEl.textContent = losses;
+            const sign = netProfit > 0 ? '+' : '';
+            profitEl.textContent = `${sign}${formatMoney(netProfit)}`;
+            profitEl.className = `text-xs sm:text-sm font-black tabular-nums ${netProfit > 0 ? 'text-emerald-300' : netProfit < 0 ? 'text-red-300' : 'text-yellow-300'}`;
+
+            if (!currentUser) {
+                tbody.innerHTML = `<tr><td colspan="4" class="px-3 py-6 text-center text-amber-200/70 font-semibold">Vui lòng đăng nhập để xem lịch sử cược.</td></tr>`;
+                return;
+            }
+            if (betHistory.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="px-3 py-6 text-center text-amber-200/70 font-semibold">Chưa có lịch sử cược nào.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = betHistory.map(item => {
+                const isWin = item.status === 'win';
+                const sideLabel = item.side === 'tai' ? 'TÀI' : 'XỈU';
+                const outLabel = item.outcome === 'tai' ? 'TÀI' : 'XỈU';
+                const changeText = isWin ? `+${formatMoney(item.profit)}` : `-${formatMoney(Math.abs(item.profit))}`;
+                return `
+                    <tr class="hover:bg-white/5">
+                        <td class="px-2 py-2">
+                            <div class="font-bold text-amber-300">#${item.sessionId}</div>
+                            <div class="text-[9px] text-amber-100/60">${item.time}</div>
+                        </td>
+                        <td class="px-2 py-2 text-center">
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-black ${item.side === 'tai' ? 'bg-black text-yellow-300 border border-yellow-400/50' : 'bg-white text-[#1d0e04]'}">${sideLabel}</span>
+                            <div class="text-[10px] font-bold text-amber-100 mt-0.5 tabular-nums">${formatMoney(item.amount)}</div>
+                        </td>
+                        <td class="px-2 py-2 text-center">
+                            <div class="font-bold text-amber-100">${outLabel} ${item.sum}</div>
+                            <div class="text-[9px] text-amber-200/70 tracking-wider">${item.dice.join('-')}</div>
+                        </td>
+                        <td class="px-2 py-2 text-right">
+                            <span class="px-1.5 py-0.5 rounded-full text-[9px] font-black ${isWin ? 'bg-emerald-600/90 text-white' : 'bg-red-600/90 text-white'}">${isWin ? 'THẮNG' : 'THUA'}</span>
+                            <div class="text-[10px] font-black mt-0.5 tabular-nums ${isWin ? 'text-emerald-300' : 'text-red-300'}">${changeText}</div>
+                        </td>
+                    </tr>`;
+            }).join('');
+        }
+        function toggleDiceLine(idx) {
+            visibleDiceLines[idx] = !visibleDiceLines[idx];
+            const btn = document.getElementById(`toggle-dice-${idx}`);
+            const icon = btn.querySelector('i');
+            btn.classList.toggle('inactive', !visibleDiceLines[idx]);
+            icon.className = visibleDiceLines[idx] ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle';
+            renderCharts();
+        }
+        function renderCharts() {
+            const recent = history.slice(-18);
+            const sumSvg = document.getElementById('sum-line-chart');
+            const diceSvg = document.getElementById('dice-line-chart');
+            const latestEl = document.getElementById('latest-session-info');
+            if (!sumSvg || !diceSvg || !latestEl) return;
+
+            if (recent.length === 0) {
+                latestEl.innerHTML = 'Phiên gần nhất: <span class="text-yellow-300">Chưa có</span>';
+                return;
+            }
+            const last = recent[recent.length - 1];
+            const lastLabel = last.outcome === 'tai' ? 'Tài' : 'Xỉu';
+            latestEl.innerHTML = `Phiên gần nhất: <span class="text-yellow-300">#${last.sessionId}</span> &nbsp; <span class="${last.outcome === 'tai' ? 'text-amber-300' : 'text-white'} font-black">${lastLabel}(${last.dice.join('-')})</span>`;
+
+            const padL = 34, padR = 16, padT = 16, padB = 20;
+            const W = 600, H1 = 185, H2 = 165;
+            const innerW = W - padL - padR;
+            const innerH1 = H1 - padT - padB;
+            const innerH2 = H2 - padT - padB;
+            const stepX = recent.length > 1 ? innerW / (recent.length - 1) : 0;
+            const getX = (i) => recent.length > 1 ? padL + i * stepX : W / 2;
+
+            // Tổng điểm (3 - 18)
+            let sHtml = '';
+            [3, 6, 9, 12, 15, 18].forEach(v => {
+                const y = padT + innerH1 - ((v - 3) / 15) * innerH1;
+                sHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>`;
+                sHtml += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#f3d28e" font-size="10" font-weight="700">${v}</text>`;
+            });
+            recent.forEach((_, i) => {
+                const x = getX(i);
+                sHtml += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H1 - padB}" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>`;
+            });
+            if (recent.length > 1) {
+                const pts = recent.map((item, i) => `${getX(i)},${padT + innerH1 - ((item.sum - 3) / 15) * innerH1}`).join(' ');
+                sHtml += `<polyline points="${pts}" fill="none" stroke="rgba(245,214,135,0.8)" stroke-width="1.8"/>`;
+            }
+            recent.forEach((item, i) => {
+                const x = getX(i);
+                const y = padT + innerH1 - ((item.sum - 3) / 15) * innerH1;
+                const isTai = item.outcome === 'tai';
+                sHtml += `<circle cx="${x}" cy="${y}" r="9.5" fill="${isTai ? '#170f24' : '#ffffff'}" stroke="${isTai ? '#f5d06b' : '#cbd5e1'}" stroke-width="1.8"/>`;
+                sHtml += `<text x="${x}" y="${y + 3.5}" text-anchor="middle" fill="${isTai ? '#ffffff' : '#111827'}" font-size="9" font-weight="900">${item.sum}</text>`;
+            });
+            sumSvg.innerHTML = sHtml;
+
+            // 3 Xí ngầu (1 - 6)
+            let dHtml = '';
+            for (let v = 1; v <= 6; v++) {
+                const y = padT + innerH2 - ((v - 1) / 5) * innerH2;
+                dHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>`;
+                dHtml += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#f3d28e" font-size="10" font-weight="700">${v}</text>`;
+            }
+            recent.forEach((_, i) => {
+                const x = getX(i);
+                dHtml += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H2 - padB}" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>`;
+            });
+            const colors = ['#c084fc', '#facc15', '#f87171'];
+            [0, 1, 2].forEach(dIdx => {
+                if (!visibleDiceLines[dIdx]) return;
+                if (recent.length > 1) {
+                    const pts = recent.map((item, i) => `${getX(i)},${padT + innerH2 - ((item.dice[dIdx] - 1) / 5) * innerH2}`).join(' ');
+                    dHtml += `<polyline points="${pts}" fill="none" stroke="${colors[dIdx]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+                }
+                recent.forEach((item, i) => {
+                    const x = getX(i);
+                    const y = padT + innerH2 - ((item.dice[dIdx] - 1) / 5) * innerH2;
+                    dHtml += `<circle cx="${x}" cy="${y}" r="4.5" fill="${colors[dIdx]}" stroke="#12091a" stroke-width="1.2"/>`;
+                });
+            });
+            diceSvg.innerHTML = dHtml;
+        }
+        function renderHistory() {
+            const road = document.getElementById('bead-road');
+            const tbody = document.getElementById('history-table-body');
+            if (!road || !tbody) return;
+
+            road.innerHTML = '';
+            let cTai = 0, cXiu = 0;
+            history.slice(-18).forEach((item, idx, arr) => {
+                const isTai = item.outcome === 'tai';
+                const dot = document.createElement('div');
+                dot.className = `flex-shrink-0 w-4 h-4 sm:w-5 sm:h-5 rounded-full ${isTai ? 'bead-tai' : 'bead-xiu'} ${idx === arr.length - 1 ? 'ring-2 ring-yellow-300 scale-110' : ''}`;
+                dot.title = `#${item.sessionId}: ${item.dice.join('-')} (${item.sum} điểm - ${isTai ? 'TÀI' : 'XỈU'})`;
+                road.appendChild(dot);
+            });
+            history.forEach(item => { if (item.outcome === 'tai') cTai++; else cXiu++; });
+
+            tbody.innerHTML = [...history].reverse().map(item => {
+                const isTai = item.outcome === 'tai';
+                return `
+                    <tr class="hover:bg-white/5">
+                        <td class="px-3 py-2 font-bold text-amber-300">#${item.sessionId}</td>
+                        <td class="px-3 py-2 text-center font-semibold tracking-widest">${item.dice.join(' - ')}</td>
+                        <td class="px-3 py-2 text-center font-bold">${item.sum}</td>
+                        <td class="px-3 py-2 text-right">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black border ${isTai ? 'bg-black text-yellow-300 border-yellow-400/70' : 'bg-white text-[#1d0e04] border-amber-300'}">${isTai ? 'TÀI' : 'XỈU'}</span>
+                        </td>
+                    </tr>`;
+            }).join('');
+
+            document.getElementById('stat-tai').textContent = cTai;
+            document.getElementById('stat-xiu').textContent = cXiu;
+            road.parentElement.scrollLeft = road.parentElement.scrollWidth;
+            renderCharts();
+        }
+
+        // ==========================================
+        // 10. KHỞI CHẠY AN TOÀN SAU DOMCONTENTLOADED
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                bowlEl = document.getElementById('bowl');
+                countdownEl = document.getElementById('countdown-display');
+                phaseLabelEl = document.getElementById('phase-label');
+                bowlHintEl = document.getElementById('bowl-hint');
+                resultBadgeEl = document.getElementById('result-badge');
+                squeezePanel = document.getElementById('squeeze-panel');
+
+                const betInput = document.getElementById('bet-amount-input');
+                if (betInput) {
+                    betInput.addEventListener('input', (e) => {
+                        const raw = e.target.value.replace(/[^0-9]/g, '');
+                        let num = raw ? parseInt(raw, 10) : 0;
+                        if (num > balance) num = balance;
+                        pendingBetAmount = num;
+                        e.target.value = num > 0 ? formatMoney(num) : '';
+                    });
+                }
+
+                try {
+                    ensureAdminAccount();
+                    loadChatMessages();
+                    const savedUser = localStorage.getItem(CURRENT_USER_KEY);
+                    const users = getUsers();
+                    if (savedUser && users[savedUser]) {
+                        currentUser = savedUser;
+                        currentUserRole = users[savedUser].role || (savedUser === ADMIN_USERNAME ? 'admin' : 'user');
+                        balance = Number(users[savedUser].balance) || 0;
+                        loadBetHistory();
+                    }
+                    const savedHistory = localStorage.getItem('taixiu_history');
+                    const savedSession = localStorage.getItem('taixiu_session_id');
+                    if (savedSession !== null && !isNaN(Number(savedSession))) sessionId = Number(savedSession);
+                    if (savedHistory) {
+                        const parsed = JSON.parse(savedHistory);
+                        if (Array.isArray(parsed) && parsed.length > 0) history = parsed;
+                    }
+                } catch (e) {}
+
+                if (history.length === 0) {
+                    history = createSampleHistory();
+                    sessionId = 4252979;
+                }
+
+                renderDice(currentDice);
+                renderHistory();
+                renderBetHistory();
+                renderChatMessages();
+                initSqueezeControls();
+                updateUI();
+                startBettingCountdown();
+
+                if (!currentUser) {
+                    switchAuthTab('login');
+                    openModal('auth-modal');
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        });
+    </script>
+
+    <script src="/socket.io/socket.io.js"></script>
+<script>
+const sock = io();
+let users = {}, deadline = 0, autoOpen = null, shakeT = null;
+const $ = id => document.getElementById(id);
+const ask = (name, data, done) => sock.emit(name, data, r => r.error ? showToast(r.error, 'lose') : done && done(r));
+ensureAdminAccount = syncCurrentUserBalance = startBettingCountdown = resetForNewRound = saveChatMessages = loadChatMessages = () => {};
+getUsers = () => users;
+function setPools(d) {
+    simPlayers = d.n;
+    simPools = { tai: d.p.tai - currentBets.tai, xiu: d.p.xiu - currentBets.xiu };
+    updateUI();
+}
+function shake(dice, left) {
+    clearTimeout(shakeT); clearTimeout(autoOpen);
+    currentDice = dice; gameState = 'shaking'; cancelBetPanel(); updateUI(); resetSqueezeUI();
+    renderDice(dice); bowlEl.classList.remove('opened'); bowlEl.classList.add('shaking');
+    countdownEl.textContent = 'LẮC'; phaseLabelEl.textContent = 'Lắc...'; playShakeSound();
+    shakeT = setTimeout(() => {
+        bowlEl.classList.remove('shaking'); gameState = 'ready_to_open';
+        if (!squeezeEnabled) return openBowl();
+        phaseLabelEl.textContent = 'Nặn bát'; countdownEl.textContent = 'MỞ';
+        squeezePanel.classList.remove('hidden'); squeezePanel.classList.add('flex');
+        autoOpen = setTimeout(openBowl, Math.max(0, left - 6000));
+    }, 1200);
+}
+function apply(s) {
+    if (!bowlEl) return setTimeout(() => apply(s), 100);
+    if (s.phase === 'bet') {
+        if (gameState === 'ready_to_open') openBowl();
+        clearTimeout(shakeT); clearTimeout(autoOpen); clearInterval(nextRoundTimer);
+        gameState = 'betting'; bowlEl.classList.remove('shaking'); resetSqueezeUI();
+        document.querySelectorAll('.side-card').forEach(z => z.classList.remove('win-highlight'));
+        resultBadgeEl.textContent = 'Mời đặt cược'; phaseLabelEl.textContent = 'Đang cược';
+        history = s.history; renderHistory(); deadline = Date.now() + s.left;
+    }
+    sessionId = s.id; currentBets = s.mine; balance = currentUser ? s.balance : 0;
+    setPools(s);
+    if (s.phase === 'open' && gameState === 'betting') shake(s.dice, s.left);
+}
+setInterval(() => {
+    if (gameState === 'betting' && countdownEl) countdownEl.textContent = String(Math.max(0, Math.ceil((deadline - Date.now()) / 1000))).padStart(2, '0');
+}, 250);
+sock.on('round', apply);
+sock.on('roll', d => { sessionId = d.id; shake(d.dice, d.left); });
+sock.on('pools', setPools);
+sock.on('balance', b => { balance = b; updateUI(); });
+sock.on('chat', list => { chatMessages = list; renderChatMessages(); });
+sock.on('disconnect', () => showToast('Mất kết nối, đang nối lại...', 'lose'));
+function enter(r) {
+    currentUser = r.user;
+    try { localStorage.setItem('tx_auth', JSON.stringify({ user: r.user, token: r.token })); } catch (e) {}
+    closeModal('auth-modal'); loadBetHistory(); renderBetHistory(); apply(r.state); renderChatMessages();
+}
+sock.on('connect', () => {
+    let a = null; try { a = JSON.parse(localStorage.getItem('tx_auth')); } catch (e) {}
+    if (a) sock.emit('login', a, r => { if (!r.error) enter(r); });
+});
+handleLogin = e => { e.preventDefault(); ask('login', { user: $('login-username').value, pass: $('login-password').value }, r => { e.target.reset(); enter(r); }); };
+handleRegister = e => {
+    e.preventDefault();
+    if ($('register-password').value !== $('register-confirm').value) return showToast('Mật khẩu nhập lại không khớp!', 'lose');
+    ask('register', { user: $('register-username').value, pass: $('register-password').value }, r => { e.target.reset(); enter(r); });
+};
+const oldLogout = logoutAccount;
+logoutAccount = () => { sock.emit('logout', {}, () => {}); try { localStorage.removeItem('tx_auth'); } catch (e) {} oldLogout(); };
+confirmBet = () => {
+    if (!activeBetSide || pendingBetAmount <= 0) return showToast('Vui lòng chọn số xu!', 'info');
+    ask('bet', { side: activeBetSide, amount: pendingBetAmount }, r => { cancelBetPanel(); playChipSound(); apply(r.state); });
+};
+handleSendChat = e => {
+    e.preventDefault();
+    if (!currentUser) return showToast('Vui lòng đăng nhập để chat!', 'info');
+    ask('say', { text: $('chat-input').value }, () => { $('chat-input').value = ''; });
+};
+const oldOpenAdmin = openAdminTopupModal;
+openAdminTopupModal = () => ask('users', {}, r => { users = r.users; oldOpenAdmin(); });
+handleAdminTopup = () => ask('topup', { user: $('admin-user-select').value, amount: parseInt($('admin-amount-input').value, 10), announce: $('admin-announce-chat').checked },
+    () => { showToast('Đã tặng xu', 'win'); openAdminTopupModal(); });
+</script>
+</body>
+</html>
